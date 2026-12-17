@@ -2,8 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://matanm98.github.io/TravelByPetal/</loc>
-        <lastmod>2026-04-04</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://matanm98.github.io/TravelByPetal/trip-builder.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://matanm98.github.io/TravelByPetal/blog.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://matanm98.github.io/TravelByPetal/privacy.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://matanm98.github.io/TravelByPetal/accessibility.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
     </url>
 </urlset>

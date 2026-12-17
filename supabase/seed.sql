@@ -10,7 +10,7 @@ INSERT INTO destinations (slug, title_en, title_he, tag_en, tag_he, image_url, g
  ARRAY['Desert safari & BBQ dinner', 'Burj Khalifa observation deck', 'Dubai Mall & souks', 'Dhow cruise dinner', 'Beach resorts & water parks'],
  ARRAY['ספארי מדברי וארוחת ערב BBQ', 'תצפית בורג'' חליפה', 'דובאי מול ושוקים', 'שייט דאו לארוחת ערב', 'אתרי נופש וחופים'],
  'Nov-Mar', 'נוב-מרץ',
- 'https://tic.dubai.co.il/affiliate/', 'Browse Dubai Attractions', 'גלו אטרקציות בדובאי', 1),
+ 'https://tic.dubai.co.il/?sld=625', 'Browse Dubai Attractions', 'גלו אטרקציות בדובאי', 1),
 
 ('india', 'India', 'הודו', 'Adventure', 'הרפתקה',
  'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80',

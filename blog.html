@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-title-en="Blog | Travel By Petal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{var l=sessionStorage.getItem('lang')||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+    <title>הבלוג | Travel By Petal</title>
+    <meta name="description" content="טיפים, מדריכי יעדים והשראה לטיול הבא מבית Travel By Petal.">
+    <meta name="theme-color" content="#2d8bb8">
+    <link rel="canonical" href="https://matanm98.github.io/TravelByPetal/blog.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232d8bb8'/%3E%3Cpath d='M14 36l36-14-6 8 6 2-6 4 2 10-10-8-6 6v-8z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <a href="#main" class="skip-link" data-en="Skip to content">דלג לתוכן</a>
+
+    <header class="site-header">
+        <div class="hdr-inner">
+            <a href="index.html" class="hdr-logo" aria-label="Travel By Petal — דף הבית" data-en-aria="Travel By Petal — home">
+                <svg viewBox="0 0 200 55" aria-hidden="true"><g transform="translate(155,8) rotate(-30)"><path d="M0,8 L20,0 L18,6 L26,4 L18,8 L18,12 L26,10 L18,14 L20,20 L0,12 L4,10 L0,8Z" fill="#c9a84c"/></g><path d="M25,48 Q60,32 100,40 Q140,48 165,20" fill="none" stroke="#c9a84c" stroke-width="2" stroke-dasharray="3,4" stroke-linecap="round"/><text x="10" y="36" font-family="'Dancing Script', cursive" font-size="28" font-weight="700" fill="#5ba4c9">Travel</text><text x="85" y="36" font-family="'Dancing Script', cursive" font-size="20" fill="#5ba4c9">by</text><text x="110" y="36" font-family="'Dancing Script', cursive" font-size="30" font-weight="700" fill="#5ba4c9">Petal</text></svg>
+            </a>
+            <nav class="hdr-nav" aria-label="ניווט" data-en-aria="Navigation">
+                <ul class="hdr-links">
+                    <li><a href="index.html" data-en="Home">דף הבית</a></li>
+                    <li><a href="trip-builder.html" data-en="Trip Builder">בנה טיול</a></li>
+                    <li><a href="blog.html" aria-current="page" data-en="Blog">הבלוג</a></li>
+                    <li><a href="index.html#trip-form" data-en="Get a quote">בקשת הצעת מחיר</a></li>
+                    <li><a href="dashboard.html" id="hdrAccount" class="hdr-account"><span aria-hidden="true">👤</span> <span id="hdrAccountLabel">כניסה / הרשמה</span></a></li>
+                    <li><button type="button" class="hdr-btn hdr-lang" data-lang-toggle>English</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="page-main">
+        <div id="blogRoot" aria-live="polite">
+            <div class="page-hero">
+                <h1 class="page-title" data-en="The Blog">הבלוג</h1>
+                <p class="page-sub" data-en="Tips, destination guides and inspiration for your next trip">טיפים, מדריכי יעדים והשראה לטיול הבא</p>
+            </div>
+            <div class="post-grid" aria-busy="true">
+                <div class="skeleton" style="min-height:300px"></div>
+                <div class="skeleton" style="min-height:300px"></div>
+                <div class="skeleton" style="min-height:300px"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="ftr-inner">
+            <span>© <span data-year>2026</span> Travel By Petal</span>
+            <nav aria-label="מידע משפטי" data-en-aria="Legal">
+                <a href="privacy.html" data-en="Privacy policy">מדיניות פרטיות</a>
+                <a href="accessibility.html" data-en="Accessibility statement">הצהרת נגישות</a>
+                <a href="index.html#contact" data-en="Contact">צרו קשר</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/site-shell.js" defer></script>
+    <script src="js/blog.js" defer></script>
+</body>
+</html>

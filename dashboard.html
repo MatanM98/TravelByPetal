@@ -1,345 +1,223 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-title-en="My Account | Travel By Petal">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel By Petal — My Dashboard</title>
+    <script>try{var l=sessionStorage.getItem('lang')||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}
+    /* Read the auth redirect (email confirmation / password reset / errors) before supabase-js clears it */
+    (function(){try{var h=new URLSearchParams((location.hash||'').replace(/^#/,'')),q=new URLSearchParams(location.search);window.__tbpAuthRedirect={type:h.get('type')||q.get('type')||'',error:h.get('error_description')||q.get('error_description')||'',errorCode:h.get('error_code')||q.get('error_code')||''};}catch(e){window.__tbpAuthRedirect={};}})();</script>
+    <title>האזור האישי | Travel By Petal</title>
+    <meta name="description" content="האזור האישי ב-Travel By Petal: מעקב אחרי בקשות, הצעות מחיר, מסלולים ויעדים שמורים.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#2d8bb8">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232d8bb8'/%3E%3Cpath d='M14 36l36-14-6 8 6 2-6 4 2 10-10-8-6 6v-8z' fill='%23fff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/admin.css">
-    <style>
-        body { background: #f0f4f8; }
-        .dashboard-container { max-width: 1000px; margin: 0 auto; padding: 24px; }
-        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding: 24px; background: white; border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-        .dash-header-info { display: flex; align-items: center; gap: 16px; }
-        .dash-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #5ba4c9, #c9a84c); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 700; }
-        .dash-name { font-size: 1.3rem; font-weight: 700; }
-        .dash-email { font-size: 0.85rem; color: #718096; }
-        .dash-nav { display: flex; gap: 8px; margin-bottom: 24px; }
-        .dash-nav button { padding: 10px 20px; border: 2px solid #e2e8f0; border-radius: 10px; background: white; font-family: inherit; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
-        .dash-nav button.active { background: #5ba4c9; color: white; border-color: #5ba4c9; }
-        .dash-nav button:hover:not(.active) { border-color: #5ba4c9; }
-        .dash-tab { display: none; animation: fadeIn 0.3s ease; }
-        .dash-tab.active { display: block; }
-        .request-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
-        .request-info h4 { font-size: 1rem; margin-bottom: 4px; }
-        .request-info p { font-size: 0.85rem; color: #718096; }
-        .request-status { padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-        .status-new { background: #ebf8ff; color: #2b6cb0; }
-        .status-contacted { background: #fefcbf; color: #975a16; }
-        .status-quoted { background: #e9d8fd; color: #6b46c1; }
-        .status-booked { background: #c6f6d5; color: #276749; }
-        .status-closed { background: #fed7d7; color: #9b2c2c; }
-        .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-        .saved-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); transition: all 0.2s; }
-        .saved-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
-        .saved-card img { width: 100%; height: 120px; object-fit: cover; }
-        .saved-card-info { padding: 12px; }
-        .saved-card-info h4 { font-size: 0.95rem; margin-bottom: 4px; }
-        .saved-card-info p { font-size: 0.8rem; color: #718096; }
-        .unsave-btn { background: #fed7d7; color: #9b2c2c; border: none; padding: 4px 12px; border-radius: 6px; font-family: inherit; font-size: 0.78rem; cursor: pointer; margin-top: 8px; }
-        .empty-state { text-align: center; padding: 48px; color: #718096; }
-        .empty-state p { margin-bottom: 16px; }
-        .back-link { display: inline-flex; align-items: center; gap: 6px; color: #5ba4c9; font-weight: 600; text-decoration: none; margin-bottom: 16px; font-size: 0.9rem; }
-
-        /* Auth modal */
-        .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0f4f8, #e2e8f0); }
-        .auth-card { background: white; padding: 40px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
-        .auth-card h2 { font-size: 1.4rem; margin: 16px 0 8px; }
-        .auth-card p { color: #718096; font-size: 0.9rem; margin-bottom: 24px; }
-        .auth-card input { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 0.95rem; margin-bottom: 12px; direction: ltr; text-align: left; }
-        .auth-card input:focus { outline: none; border-color: #5ba4c9; }
-        .auth-tabs { display: flex; margin-bottom: 20px; border-radius: 10px; overflow: hidden; border: 2px solid #e2e8f0; }
-        .auth-tabs button { flex: 1; padding: 10px; border: none; background: white; font-family: inherit; font-size: 0.9rem; cursor: pointer; font-weight: 500; }
-        .auth-tabs button.active { background: #5ba4c9; color: white; }
-        .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; background: white; font-family: inherit; font-size: 0.95rem; cursor: pointer; margin-bottom: 16px; transition: all 0.2s; }
-        .google-btn:hover { border-color: #5ba4c9; background: #f7fafc; }
-        .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: #a0aec0; font-size: 0.85rem; }
-        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
-        .auth-error { color: #e53e3e; font-size: 0.85rem; min-height: 20px; margin-top: 8px; }
-        .auth-switch { margin-top: 16px; font-size: 0.85rem; color: #718096; }
-        .auth-switch a { color: #5ba4c9; cursor: pointer; font-weight: 600; }
-    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+    <a href="#main" class="skip-link" data-en="Skip to content">דלג לתוכן</a>
 
-    <!-- Auth Screen -->
-    <div class="auth-screen" id="authScreen">
-        <div class="auth-card">
-            <svg viewBox="0 0 200 55" width="160" height="45">
-                <g transform="translate(155,8) rotate(-30)"><path d="M0,8 L20,0 L18,6 L26,4 L18,8 L18,12 L26,10 L18,14 L20,20 L0,12 L4,10 L0,8Z" fill="#c9a84c"/></g>
-                <path d="M25,48 Q60,32 100,40 Q140,48 165,20" fill="none" stroke="#c9a84c" stroke-width="2" stroke-dasharray="3,4"/>
-                <text x="10" y="36" font-family="'Dancing Script',cursive" font-size="28" font-weight="700" fill="#5ba4c9">Travel</text>
-                <text x="85" y="36" font-family="'Dancing Script',cursive" font-size="20" fill="#5ba4c9">by</text>
-                <text x="110" y="36" font-family="'Dancing Script',cursive" font-size="30" font-weight="700" fill="#5ba4c9">Petal</text>
-            </svg>
-            <h2>My Account</h2>
-            <p>Login or register to manage your trips</p>
+    <header class="site-header">
+        <div class="hdr-inner">
+            <a href="index.html" class="hdr-logo" aria-label="Travel By Petal — דף הבית" data-en-aria="Travel By Petal — home">
+                <svg viewBox="0 0 200 55" aria-hidden="true"><g transform="translate(155,8) rotate(-30)"><path d="M0,8 L20,0 L18,6 L26,4 L18,8 L18,12 L26,10 L18,14 L20,20 L0,12 L4,10 L0,8Z" fill="#c9a84c"/></g><path d="M25,48 Q60,32 100,40 Q140,48 165,20" fill="none" stroke="#c9a84c" stroke-width="2" stroke-dasharray="3,4" stroke-linecap="round"/><text x="10" y="36" font-family="'Dancing Script', cursive" font-size="28" font-weight="700" fill="#5ba4c9">Travel</text><text x="85" y="36" font-family="'Dancing Script', cursive" font-size="20" fill="#5ba4c9">by</text><text x="110" y="36" font-family="'Dancing Script', cursive" font-size="30" font-weight="700" fill="#5ba4c9">Petal</text></svg>
+            </a>
+            <nav class="hdr-nav" aria-label="ניווט" data-en-aria="Navigation">
+                <ul class="hdr-links">
+                    <li><a href="index.html" data-en="Home">דף הבית</a></li>
+                    <li><a href="trip-builder.html" data-en="Trip Builder">בנה טיול</a></li>
+                    <li><a href="index.html#trip-form" data-en="Get a quote">בקשת הצעת מחיר</a></li>
+                    <li><a href="dashboard.html" id="hdrAccount" class="hdr-account" aria-current="page"><span aria-hidden="true">👤</span> <span id="hdrAccountLabel">כניסה / הרשמה</span></a></li>
+                    <li><button type="button" class="hdr-btn hdr-lang" data-lang-toggle>English</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-            <button class="google-btn" onclick="signInWithGoogle()">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="Google">
-                Continue with Google
-            </button>
+    <main id="main" class="page-main">
+        <!-- Loading -->
+        <div id="loadingView" class="loading-block" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-en="Loading your personal area…">טוען את האזור האישי…</span>
+        </div>
 
-            <div class="divider">or</div>
-
-            <div class="auth-tabs">
-                <button class="active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
-                <button id="registerTab" onclick="switchAuthTab('register')">Register</button>
+        <!-- ================= Signed out ================= -->
+        <section id="authView" class="auth-wrap" hidden aria-labelledby="authTitle">
+            <div class="auth-pitch">
+                <h1 class="page-title" id="authTitle" data-en="Your personal area">האזור האישי שלכם</h1>
+                <p class="page-sub" data-en="All your trips, requests and quotes in one place.">כל הטיולים, הבקשות והצעות המחיר שלכם במקום אחד.</p>
+                <ul class="auth-benefits">
+                    <li><span class="ico" aria-hidden="true">📋</span><div><strong data-en="Track your requests">מעקב אחרי בקשות</strong><span data-en="See where every trip request stands.">רואים בכל רגע באיזה שלב נמצאת כל בקשה.</span></div></li>
+                    <li><span class="ico" aria-hidden="true">💼</span><div><strong data-en="Review and approve quotes">הצעות מחיר</strong><span data-en="Read quotes from Petal and approve them in one click.">קוראים את ההצעות של פטל ומאשרים בלחיצה.</span></div></li>
+                    <li><span class="ico" aria-hidden="true">🗺️</span><div><strong data-en="Save trips and destinations">מסלולים ויעדים שמורים</strong><span data-en="Keep itineraries from the Trip Builder and favourite destinations.">שומרים מסלולים מבונה הטיולים ויעדים שאהבתם.</span></div></li>
+                </ul>
             </div>
 
-            <form id="authForm" onsubmit="handleAuth(event)">
-                <input type="text" id="authName" placeholder="Full Name" style="display:none">
-                <input type="email" id="authEmail" placeholder="Email" required>
-                <input type="password" id="authPassword" placeholder="Password (min 6 chars)" required minlength="6">
-                <button type="submit" class="btn-admin-primary" id="authSubmitBtn">Login</button>
-            </form>
-            <p class="auth-error" id="authError"></p>
-            <p class="auth-switch" id="authSwitch">
-                Don't have an account? <a onclick="switchAuthTab('register')">Register</a>
-            </p>
-        </div>
-    </div>
+            <div class="auth-card">
+                <div id="authNotice" class="notice" role="alert" hidden></div>
 
-    <!-- Dashboard -->
-    <div class="dashboard-container" id="dashboardApp" style="display:none">
-        <a href="index.html" class="back-link">→ Back to Website</a>
+                <div class="auth-tabs" role="tablist" aria-label="כניסה או הרשמה" data-en-aria="Sign in or sign up">
+                    <button type="button" role="tab" id="tabLogin" aria-controls="panelLogin" aria-selected="true" data-en="Sign in">כניסה</button>
+                    <button type="button" role="tab" id="tabSignup" aria-controls="panelSignup" aria-selected="false" tabindex="-1" data-en="Sign up">הרשמה</button>
+                </div>
 
-        <div class="dash-header">
-            <div class="dash-header-info">
-                <div class="dash-avatar" id="dashAvatar">?</div>
-                <div>
-                    <div class="dash-name" id="dashName">Loading...</div>
-                    <div class="dash-email" id="dashEmail"></div>
+                <!-- Sign in -->
+                <div id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+                    <form id="loginForm" novalidate>
+                        <div class="field">
+                            <label for="loginEmail" data-en="Email">אימייל</label>
+                            <input id="loginEmail" type="email" autocomplete="email" required maxlength="320" dir="ltr" inputmode="email">
+                        </div>
+                        <div class="field">
+                            <label for="loginPassword" data-en="Password">סיסמה</label>
+                            <div class="password-wrap">
+                                <input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" maxlength="72" dir="ltr">
+                                <button type="button" class="pw-toggle" data-pw-toggle="loginPassword" aria-pressed="false" data-en="Show">הצגה</button>
+                            </div>
+                        </div>
+                        <div class="auth-links">
+                            <button type="button" class="link-btn" id="forgotLink" data-en="Forgot password?">שכחתי סיסמה</button>
+                        </div>
+                        <p class="form-msg" id="loginMsg" role="alert"></p>
+                        <button type="submit" class="btn btn-primary btn-block" id="loginBtn" data-en="Sign in">כניסה</button>
+                    </form>
+                </div>
+
+                <!-- Sign up -->
+                <div id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" hidden>
+                    <form id="signupForm" novalidate>
+                        <div class="field">
+                            <label for="signupName" data-en="Full name">שם מלא</label>
+                            <input id="signupName" type="text" autocomplete="name" required maxlength="120">
+                        </div>
+                        <div class="field">
+                            <label for="signupEmail" data-en="Email">אימייל</label>
+                            <input id="signupEmail" type="email" autocomplete="email" required maxlength="320" dir="ltr" inputmode="email">
+                            <span class="field-hint" data-en="Use the email you sent trip requests from — they will appear in your account.">כדאי להשתמש באימייל שאיתו שלחתם בקשות — הן יופיעו באזור האישי.</span>
+                        </div>
+                        <div class="field">
+                            <label for="signupPhone"><span data-en="Phone">טלפון</span> <span class="field-hint" data-en="(optional)">(לא חובה)</span></label>
+                            <input id="signupPhone" type="tel" autocomplete="tel" maxlength="25" dir="ltr" inputmode="tel" pattern="\+?[0-9][0-9 \(\)\-]{7,20}">
+                        </div>
+                        <div class="field">
+                            <label for="signupPassword" data-en="Password (at least 8 characters)">סיסמה (8 תווים לפחות)</label>
+                            <div class="password-wrap">
+                                <input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" dir="ltr">
+                                <button type="button" class="pw-toggle" data-pw-toggle="signupPassword" aria-pressed="false" data-en="Show">הצגה</button>
+                            </div>
+                        </div>
+                        <p class="form-msg" id="signupMsg" role="alert"></p>
+                        <button type="submit" class="btn btn-primary btn-block" id="signupBtn" data-en="Create account">יצירת חשבון</button>
+                        <p class="auth-legal"><span data-en="By signing up you agree to the">בהרשמה אתם מאשרים את</span> <a href="privacy.html" data-en="privacy policy">מדיניות הפרטיות</a></p>
+                    </form>
+                </div>
+
+                <!-- Forgot password -->
+                <div id="panelForgot" hidden>
+                    <h2 data-en="Reset your password">איפוס סיסמה</h2>
+                    <p class="card-sub" data-en="We'll email you a link to choose a new password.">נשלח אליכם קישור לבחירת סיסמה חדשה.</p>
+                    <form id="forgotForm" novalidate>
+                        <div class="field">
+                            <label for="forgotEmail" data-en="Email">אימייל</label>
+                            <input id="forgotEmail" type="email" autocomplete="email" required maxlength="320" dir="ltr" inputmode="email">
+                        </div>
+                        <p class="form-msg" id="forgotMsg" role="alert"></p>
+                        <button type="submit" class="btn btn-primary btn-block" id="forgotBtn" data-en="Send reset link">שליחת קישור לאיפוס</button>
+                    </form>
+                    <p class="auth-legal"><button type="button" class="link-btn" data-back-to-login data-en="Back to sign in">חזרה לכניסה</button></p>
+                </div>
+
+                <!-- Check your email -->
+                <div id="panelCheckEmail" class="check-email" hidden>
+                    <div class="big-ico" aria-hidden="true">📬</div>
+                    <h2 data-en="Check your email">בדקו את תיבת המייל</h2>
+                    <p class="card-sub"><span data-en="We sent a confirmation link to">שלחנו קישור לאישור החשבון אל</span> <strong id="checkEmailAddr" dir="ltr"></strong>. <span data-en="Click it to activate your account.">לחצו עליו כדי להפעיל את החשבון.</span></p>
+                    <p class="form-msg" id="resendMsg" role="status"></p>
+                    <button type="button" class="btn btn-outline btn-block" id="resendBtn" data-en="Resend email">שליחה חוזרת</button>
+                    <p class="auth-legal"><span data-en="Didn't get it? Check the spam folder.">לא הגיע? בדקו בתיקיית הספאם.</span> <button type="button" class="link-btn" data-back-to-login data-en="Back to sign in">חזרה לכניסה</button></p>
+                </div>
+
+                <div id="googleBlock" hidden>
+                    <div class="auth-divider" data-en="or">או</div>
+                    <button type="button" class="btn btn-outline btn-block" id="googleBtn">
+                        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.2 44 33 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+                        <span data-en="Continue with Google">המשך עם Google</span>
+                    </button>
                 </div>
             </div>
-            <button class="btn-admin-secondary" onclick="userLogout()">Logout</button>
-        </div>
+        </section>
 
-        <div class="dash-nav">
-            <button class="active" onclick="switchDashTab('requests', this)">My Requests</button>
-            <button onclick="switchDashTab('saved', this)">Saved Destinations</button>
-            <button onclick="switchDashTab('profile', this)">Profile</button>
-        </div>
-
-        <!-- My Requests -->
-        <div class="dash-tab active" id="tab-requests">
-            <div id="myRequestsList"></div>
-        </div>
-
-        <!-- Saved Destinations -->
-        <div class="dash-tab" id="tab-saved">
-            <div class="saved-grid" id="savedDestGrid"></div>
-        </div>
-
-        <!-- Profile -->
-        <div class="dash-tab" id="tab-profile">
-            <div style="background:white;border-radius:12px;padding:24px;max-width:500px;box-shadow:0 1px 4px rgba(0,0,0,0.06)">
-                <h3 style="margin-bottom:16px">Profile Settings</h3>
-                <div class="form-group"><label>Full Name</label><input id="profileName" placeholder="Your name"></div>
-                <div class="form-group"><label>Phone</label><input id="profilePhone" placeholder="054-000-0000"></div>
-                <button class="btn-admin-primary" style="width:auto;margin-top:12px" onclick="saveProfile()">Save</button>
-                <p id="profileMsg" style="color:#48bb78;font-size:0.85rem;margin-top:8px;min-height:20px"></p>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://audtbcwgkaybqvixfjnf.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1ZHRiY3dna2F5YnF2aXhmam5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzNDYzNDYsImV4cCI6MjA5MDkyMjM0Nn0.OlxAEW_3vt5ykzdU9_PIxJGZMC4QM9RIdf7ahVTMW84';
-        let sb = null;
-        try {
-            if (window.supabase) {
-                sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (e) {
-            console.warn('Supabase not available', e);
-        }
-
-        let currentUser = null;
-        let authMode = 'login';
-
-        // === INIT ===
-        document.addEventListener('DOMContentLoaded', async () => {
-            if (!sb) {
-                const error = document.getElementById('authError');
-                if (error) error.textContent = 'Could not connect to the server. Please check your connection and reload the page.';
-                return;
-            }
-
-            const { data: { session } } = await sb.auth.getSession();
-            if (session) {
-                currentUser = session.user;
-                showDashboard();
-            }
-        });
-
-        // === AUTH ===
-        function switchAuthTab(mode) {
-            authMode = mode;
-            document.getElementById('loginTab').classList.toggle('active', mode === 'login');
-            document.getElementById('registerTab').classList.toggle('active', mode === 'register');
-            document.getElementById('authName').style.display = mode === 'register' ? 'block' : 'none';
-            document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Login' : 'Register';
-            document.getElementById('authSwitch').innerHTML = mode === 'login'
-                ? "Don't have an account? <a onclick=\"switchAuthTab('register')\">Register</a>"
-                : "Already have an account? <a onclick=\"switchAuthTab('login')\">Login</a>";
-            document.getElementById('authError').textContent = '';
-        }
-
-        async function handleAuth(e) {
-            e.preventDefault();
-            const email = document.getElementById('authEmail').value;
-            const password = document.getElementById('authPassword').value;
-            const name = document.getElementById('authName').value;
-            const error = document.getElementById('authError');
-
-            if (!sb) {
-                error.textContent = 'Could not connect to the server. Please check your connection and reload the page.';
-                return;
-            }
-
-            if (authMode === 'register') {
-                const { data, error: err } = await sb.auth.signUp({
-                    email, password,
-                    options: { data: { full_name: name } }
-                });
-                if (err) { error.textContent = err.message; return; }
-                if (data.user) {
-                    // Create profile
-                    await sb.from('user_profiles').upsert({
-                        id: data.user.id,
-                        full_name: name,
-                        role: 'customer'
-                    });
-                    currentUser = data.user;
-                    showDashboard();
-                }
-            } else {
-                const { data, error: err } = await sb.auth.signInWithPassword({ email, password });
-                if (err) { error.textContent = err.message; return; }
-                currentUser = data.user;
-                showDashboard();
-            }
-        }
-
-        async function signInWithGoogle() {
-            if (!sb) {
-                document.getElementById('authError').textContent = 'Could not connect to the server. Please check your connection and reload the page.';
-                return;
-            }
-            const { error } = await sb.auth.signInWithOAuth({
-                provider: 'google',
-                options: { redirectTo: window.location.href }
-            });
-            if (error) document.getElementById('authError').textContent = error.message;
-        }
-
-        async function userLogout() {
-            await sb.auth.signOut();
-            document.getElementById('dashboardApp').style.display = 'none';
-            document.getElementById('authScreen').style.display = 'flex';
-            currentUser = null;
-        }
-
-        // === DASHBOARD ===
-        async function showDashboard() {
-            document.getElementById('authScreen').style.display = 'none';
-            document.getElementById('dashboardApp').style.display = 'block';
-
-            // Load profile
-            const { data: profile } = await sb.from('user_profiles').select('*').eq('id', currentUser.id).single();
-            const name = profile?.full_name || currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
-            document.getElementById('dashName').textContent = name;
-            document.getElementById('dashEmail').textContent = currentUser.email;
-            document.getElementById('dashAvatar').textContent = name.charAt(0).toUpperCase();
-            document.getElementById('profileName').value = profile?.full_name || '';
-            document.getElementById('profilePhone').value = profile?.phone || '';
-
-            loadMyRequests();
-            loadSavedDests();
-        }
-
-        function switchDashTab(tab, btn) {
-            document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.dash-nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById('tab-' + tab).classList.add('active');
-            if (btn) btn.classList.add('active');
-        }
-
-        // === MY REQUESTS ===
-        async function loadMyRequests() {
-            const { data } = await sb.from('trip_requests')
-                .select('*')
-                .eq('email', currentUser.email)
-                .order('created_at', { ascending: false });
-
-            const list = document.getElementById('myRequestsList');
-            if (!data || data.length === 0) {
-                list.innerHTML = '<div class="empty-state"><p>No trip requests yet</p><a href="index.html#trip-form" class="btn-admin-primary" style="text-decoration:none;display:inline-block">Plan a Trip</a></div>';
-                return;
-            }
-
-            const statusLabels = { new: 'New', contacted: 'In Progress', quoted: 'Quote Sent', booked: 'Booked!', closed: 'Closed' };
-            const statusLabelsHe = { new: 'חדש', contacted: 'בטיפול', quoted: 'נשלחה הצעה', booked: 'הוזמן!', closed: 'נסגר' };
-
-            list.innerHTML = data.map(r => `
-                <div class="request-card">
-                    <div class="request-info">
-                        <h4>${r.destination || 'Trip Request'}</h4>
-                        <p>${r.travel_dates || 'No dates specified'} • ${r.service_type || ''}</p>
-                        <p style="font-size:0.8rem;color:#a0aec0">${new Date(r.created_at).toLocaleDateString('he-IL')}</p>
+        <!-- ================= New password (from the reset email) ================= -->
+        <section id="resetView" hidden aria-labelledby="resetTitle">
+            <div class="auth-card" style="max-width:460px;margin:20px auto">
+                <h1 class="card-title" id="resetTitle" style="font-size:1.35rem" data-en="Choose a new password">בחירת סיסמה חדשה</h1>
+                <p class="card-sub" data-en="At least 8 characters.">8 תווים לפחות.</p>
+                <form id="resetForm" novalidate>
+                    <div class="field">
+                        <label for="resetPassword" data-en="New password">סיסמה חדשה</label>
+                        <div class="password-wrap">
+                            <input id="resetPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="72" dir="ltr">
+                            <button type="button" class="pw-toggle" data-pw-toggle="resetPassword" aria-pressed="false" data-en="Show">הצגה</button>
+                        </div>
                     </div>
-                    <span class="request-status status-${r.status}">${statusLabelsHe[r.status] || r.status}</span>
-                </div>
-            `).join('');
-        }
+                    <p class="form-msg" id="resetMsg" role="alert"></p>
+                    <button type="submit" class="btn btn-primary btn-block" id="resetBtn" data-en="Save password">שמירת הסיסמה</button>
+                </form>
+            </div>
+        </section>
 
-        // === SAVED DESTINATIONS ===
-        async function loadSavedDests() {
-            const { data } = await sb.from('saved_destinations')
-                .select('id, destination_id, destinations(title_he, image_url, tag_he)')
-                .eq('user_id', currentUser.id);
-
-            const grid = document.getElementById('savedDestGrid');
-            if (!data || data.length === 0) {
-                grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p>No saved destinations yet</p><a href="index.html#destinations" class="btn-admin-primary" style="text-decoration:none;display:inline-block">Browse Destinations</a></div>';
-                return;
-            }
-
-            grid.innerHTML = data.map(s => `
-                <div class="saved-card">
-                    <img src="${s.destinations?.image_url}" alt="${s.destinations?.title_he}">
-                    <div class="saved-card-info">
-                        <h4>${s.destinations?.title_he}</h4>
-                        <p>${s.destinations?.tag_he}</p>
-                        <button class="unsave-btn" onclick="unsaveDest('${s.id}')">Remove</button>
+        <!-- ================= Signed in ================= -->
+        <section id="dashView" hidden>
+            <div class="card dash-hero">
+                <div class="dash-id">
+                    <div class="avatar" id="dashAvatar" aria-hidden="true">?</div>
+                    <div style="min-width:0">
+                        <h1 id="dashGreeting">שלום!</h1>
+                        <div class="muted" id="dashEmail" dir="ltr"></div>
                     </div>
                 </div>
-            `).join('');
-        }
+                <div class="dash-hero-actions">
+                    <a href="index.html#trip-form" class="btn btn-primary btn-sm" data-en="New trip request">בקשת טיול חדשה</a>
+                    <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" data-en="Sign out">יציאה</button>
+                </div>
+            </div>
 
-        async function unsaveDest(id) {
-            await sb.from('saved_destinations').delete().eq('id', id);
-            loadSavedDests();
-        }
+            <div class="dash-tabs" role="tablist" aria-label="האזור האישי" data-en-aria="Personal area" id="dashTabs">
+                <button type="button" class="dash-tab-btn" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview"><span data-en="Overview">סקירה</span></button>
+                <button type="button" class="dash-tab-btn" role="tab" id="t-requests" aria-controls="p-requests" data-tab="requests"><span data-en="My requests">הבקשות שלי</span> <span class="tab-count" data-count="requests" hidden></span></button>
+                <button type="button" class="dash-tab-btn" role="tab" id="t-quotes" aria-controls="p-quotes" data-tab="quotes"><span data-en="Quotes">הצעות מחיר</span> <span class="tab-count" data-count="quotes" hidden></span></button>
+                <button type="button" class="dash-tab-btn" role="tab" id="t-trips" aria-controls="p-trips" data-tab="trips"><span data-en="My itineraries">המסלולים שלי</span> <span class="tab-count" data-count="trips" hidden></span></button>
+                <button type="button" class="dash-tab-btn" role="tab" id="t-saved" aria-controls="p-saved" data-tab="saved"><span data-en="Saved destinations">יעדים שמורים</span> <span class="tab-count" data-count="saved" hidden></span></button>
+                <button type="button" class="dash-tab-btn" role="tab" id="t-profile" aria-controls="p-profile" data-tab="profile"><span data-en="Profile">פרופיל</span></button>
+            </div>
 
-        // === PROFILE ===
-        async function saveProfile() {
-            const name = document.getElementById('profileName').value;
-            const phone = document.getElementById('profilePhone').value;
-            await sb.from('user_profiles').upsert({
-                id: currentUser.id,
-                full_name: name,
-                phone: phone,
-                updated_at: new Date().toISOString()
-            });
-            document.getElementById('profileMsg').textContent = 'Profile saved!';
-            document.getElementById('dashName').textContent = name;
-            document.getElementById('dashAvatar').textContent = name.charAt(0).toUpperCase();
-            setTimeout(() => document.getElementById('profileMsg').textContent = '', 3000);
-        }
-    </script>
+            <div class="dash-panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview" tabindex="-1"></div>
+            <div class="dash-panel" role="tabpanel" id="p-requests" aria-labelledby="t-requests" tabindex="-1" hidden></div>
+            <div class="dash-panel" role="tabpanel" id="p-quotes" aria-labelledby="t-quotes" tabindex="-1" hidden></div>
+            <div class="dash-panel" role="tabpanel" id="p-trips" aria-labelledby="t-trips" tabindex="-1" hidden></div>
+            <div class="dash-panel" role="tabpanel" id="p-saved" aria-labelledby="t-saved" tabindex="-1" hidden></div>
+            <div class="dash-panel" role="tabpanel" id="p-profile" aria-labelledby="t-profile" tabindex="-1" hidden></div>
+        </section>
+    </main>
+
+    
+<footer class="site-footer">
+        <div class="ftr-inner">
+            <span>© <span data-year>2026</span> Travel By Petal</span>
+            <nav aria-label="מידע משפטי" data-en-aria="Legal">
+                <a href="privacy.html" data-en="Privacy policy">מדיניות פרטיות</a>
+                <a href="accessibility.html" data-en="Accessibility statement">הצהרת נגישות</a>
+                <a href="index.html#contact" data-en="Contact">צרו קשר</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/site-shell.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
 </body>
 </html>
