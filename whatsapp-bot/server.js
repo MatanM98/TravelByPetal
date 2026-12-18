@@ -242,7 +242,7 @@ function replies() {
             `🏙️ *דובאי*\n\nיעד מדהים!\n🌡️ הזמן הטוב: נובמבר–מרץ\n✨ חובה: ספארי מדברי, בורג' חליפה, דובאי מול\n💰 המחיר תלוי בתאריכים ובסגנון — אשמח להכין הצעה מותאמת.\n\nספרו לי תאריכים וכמה מטיילים 😊`,
             `🏙️ *Dubai*\n\nAn amazing destination!\n🌡️ Best time: November–March\n✨ Must-dos: desert safari, Burj Khalifa, Dubai Mall\n💰 Prices depend on dates and style — I'll put together a personal offer.\n\nTell me your dates and how many travellers 😊`),
         india: dest(
-            `🕌 *הודו*\n\nחוויה משנה חיים!\n🌡️ הזמן הטוב: אוקטובר–מרץ\n✨ חובה: טאג' מאהל, קראלה, רג'סטאן\n🍛 אוכל מדהים!\n\nרוצים שאתכנן לכם מסלול יום אחרי יום? 🗺️`,
+            `🕌 *הודו*\n\nחוויה שמשנה חיים!\n🌡️ הזמן הטוב: אוקטובר–מרץ\n✨ חובה: טאג' מאהל, קראלה, רג'סטאן\n🍛 אוכל מדהים!\n\nרוצים שאתכנן לכם מסלול יום אחרי יום? 🗺️`,
             `🕌 *India*\n\nA life-changing trip!\n🌡️ Best time: October–March\n✨ Must-dos: Taj Mahal, Kerala, Rajasthan\n🍛 Incredible food!\n\nShall I plan a day-by-day itinerary for you? 🗺️`),
         rome: dest(
             `🏟️ *רומא, איטליה*\n\nהעיר הנצחית!\n🌡️ הזמן הטוב: אפריל–יוני, ספטמבר–אוקטובר\n✨ חובה: קולוסיאום, הוותיקן, טרסטוורה\n🍝 פסטה, פיצה, ג'לאטו!\n\nרוצים הצעת מחיר? 😊`,
@@ -257,7 +257,7 @@ function replies() {
             `💂 *לונדון*\n\nקלאסית ומדהימה!\n🌡️ הזמן הטוב: מאי–ספטמבר\n✨ חובה: ביג בן, מצודת לונדון, הווסט אנד\n🫖 תה של אחר הצהריים!\n\nרוצים הצעת מחיר? 😊`,
             `💂 *London*\n\nClassic and wonderful!\n🌡️ Best time: May–September\n✨ Must-dos: Big Ben, the Tower of London, the West End\n🫖 Afternoon tea!\n\nWould you like a quote? 😊`),
         vietnam: dest(
-            `🌴 *וייטנאם*\n\nאקזוטית ומרגשת!\n🌡️ הזמן הטוב: פברואר–אפריל, אוקטובר–דצמבר (משתנה בין הצפון לדרום)\n✨ חובה: מפרץ הא לונג, האנוי, דלתת המקונג\n🍜 מאוכל הרחוב הטוב בעולם!\n\nרוצים שאתכנן מסלול? 🗺️`,
+            `🌴 *וייטנאם*\n\nאקזוטית ומרגשת!\n🌡️ הזמן הטוב: פברואר–אפריל, אוקטובר–דצמבר (משתנה בין הצפון לדרום)\n✨ חובה: מפרץ הא לונג, האנוי, דלתת המקונג\n🍜 אוכל רחוב מהטובים בעולם!\n\nרוצים שאתכנן מסלול? 🗺️`,
             `🌴 *Vietnam*\n\nExotic and exciting!\n🌡️ Best time: February–April, October–December (varies north to south)\n✨ Must-dos: Ha Long Bay, Hanoi, the Mekong Delta\n🍜 Some of the world's best street food!\n\nShall I plan an itinerary? 🗺️`),
         thanks: {
             he: `בשמחה! 🌸\nאני כאן בשבילכם.\nTravel By Petal — איתכם בכל צעד בדרך ✈️\n${site}`,

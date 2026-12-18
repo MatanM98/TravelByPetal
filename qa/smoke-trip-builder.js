@@ -278,7 +278,7 @@ async function shot(page, name, full) { await sleep(350); await page.screenshot(
     const tripId = rows[0] && rows[0].id;
     ok('K_url_trip', page.url().endsWith('trip-builder.html?trip=' + tripId), page.url());
     ok('K_toast', /המסלול נשמר באזור האישי/.test(await page.textContent('.tbp-toasts')) && !!(await page.$('.tbp-toasts a[href="dashboard.html#trips"]')));
-    ok('K_saved_chip', /שמור באזור האישי/.test(await page.textContent('.tb-overview')) && (await page.getAttribute('#tbSaveStatus', 'class')).includes('ok'));
+    ok('K_saved_chip', /נשמר באזור האישי/.test(await page.textContent('.tb-overview')) && (await page.getAttribute('#tbSaveStatus', 'class')).includes('ok'));
     ok('K_title_shown', /רומא באביב — QA/.test(await page.textContent('#tbPlanTitle')) && await page.isVisible('[data-act="rename"]'));
     ev = await events(page, 'trip_builder_save');
     ok('K_save_tracked', ev.length === 1 && ev[0].event_data.destination === 'rome', ev);
@@ -303,12 +303,12 @@ async function shot(page, name, full) { await sleep(350); await page.screenshot(
     /* ---------- M. reload / unsaved changes / saved elsewhere ---------- */
     const dbTotal = (await sql('select total_estimate::float as tot from saved_trips where id=$1', [tripId]))[0].tot;
     await page.reload({ waitUntil: 'networkidle' }); await sleep(900);
-    ok('M_reload_from_db', (await uiTotal(page)) === dbTotal && /שמור באזור האישי/.test(await page.textContent('.tb-overview')) && !(await page.$('.tbp-toast')), await uiTotal(page));
+    ok('M_reload_from_db', (await uiTotal(page)) === dbTotal && /נשמר באזור האישי/.test(await page.textContent('.tb-overview')) && !(await page.$('.tbp-toast')), await uiTotal(page));
     await page.click('[data-step="travelers"][data-dir="1"]'); await sleep(500);
     await page.reload({ waitUntil: 'networkidle' }); await sleep(900);
     ok('M_unsaved_restored', (await page.inputValue('#tbTravelers')) === '3' && /שחזרנו שינויים שעוד לא נשמרו/.test(await page.textContent('.tbp-toasts')) && /יש שינויים שלא נשמרו/.test(await page.textContent('.tb-overview')));
     await page.click('.tbp-toast-action'); await sleep(400);
-    ok('M_discard', (await page.inputValue('#tbTravelers')) === '2' && (await uiTotal(page)) === dbTotal && /שמור באזור האישי/.test(await page.textContent('.tb-overview')));
+    ok('M_discard', (await page.inputValue('#tbTravelers')) === '2' && (await uiTotal(page)) === dbTotal && /נשמר באזור האישי/.test(await page.textContent('.tb-overview')));
     await page.click('[data-step="travelers"][data-dir="1"]'); await sleep(500);
     await sql("update saved_trips set title='שונה במקום אחר' where id=$1", [tripId]);
     await page.reload({ waitUntil: 'networkidle' }); await sleep(900);
@@ -317,7 +317,7 @@ async function shot(page, name, full) { await sleep(350); await page.screenshot(
     ok('M_restore_mine', (await page.inputValue('#tbTravelers')) === '3' && /יש שינויים שלא נשמרו/.test(await page.textContent('.tb-overview')));
     await page.click('#tbSave'); await sleep(1000);
     rows = await sql('select travelers from saved_trips where id=$1', [tripId]);
-    ok('M_saved_mine', rows[0].travelers === 3 && /שמור באזור האישי/.test(await page.textContent('.tb-overview')));
+    ok('M_saved_mine', rows[0].travelers === 3 && /נשמר באזור האישי/.test(await page.textContent('.tb-overview')));
 
     /* ---------- N. personal area integration ---------- */
     await page.goto(BASE + 'dashboard.html#trips', { waitUntil: 'networkidle' }); await sleep(1200);
