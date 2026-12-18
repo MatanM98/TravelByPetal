@@ -246,3 +246,21 @@ legend.form-step-title + * { clear: both; }
 .dest-builder:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 body.dark-mode .dest-builder { color: #9fd0ea; }
 
+
+/* --- About logo: the two text lines sit over the SVG circle as HTML
+   (Safari renders Hebrew inside SVG <text> in reverse order) --- */
+.about-img-wrapper { position: relative; container-type: inline-size; }
+.about-img-wrapper svg { display: block; }
+.about-logo-caption {
+    position: absolute; inset-inline: 0; top: 63.5%; margin: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 0.9em;
+    text-align: center; pointer-events: none; line-height: 1.2;
+    font-family: Heebo, Inter, sans-serif;
+}
+.about-logo-place { font-size: 3.5cqw; color: #777; }
+.about-logo-tag { font-size: 3.25cqw; color: #5ba4c9; }
+@supports not (font-size: 1cqw) {
+    .about-logo-place { font-size: 0.85rem; }
+    .about-logo-tag { font-size: 0.8rem; }
+}
+body.dark-mode .about-logo-place { color: #b0b0b0; }

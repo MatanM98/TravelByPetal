@@ -197,9 +197,12 @@
                             <path d="M60,280 Q120,210 200,240 Q280,270 330,140" fill="none" stroke="#c9a84c" stroke-width="3.5" stroke-dasharray="6,8" stroke-linecap="round" opacity="0.6"/>
                             <!-- Text -->
                             <text x="200" y="240" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="38" font-weight="700" fill="#5ba4c9">Travel by Petal</text>
-                            <text x="200" y="275" text-anchor="middle" font-family="Heebo, Inter, sans-serif" font-size="14" fill="#777" data-he="רעננה, ישראל">Ra'anana, Israel</text>
-                            <text x="200" y="305" text-anchor="middle" font-family="Heebo, Inter, sans-serif" font-size="13" fill="#5ba4c9" data-he="איתכם בכל צעד בדרך">With you every step of the way</text>
                         </svg>
+                        <!-- Hebrew lines are HTML, not SVG <text>: Safari draws Hebrew in SVG text reversed -->
+                        <p class="about-logo-caption">
+                            <span class="about-logo-place" data-he="רעננה, ישראל">Ra'anana, Israel</span>
+                            <span class="about-logo-tag" data-he="איתכם בכל צעד בדרך">With you every step of the way</span>
+                        </p>
                     </div>
                 </div>
             </div>
