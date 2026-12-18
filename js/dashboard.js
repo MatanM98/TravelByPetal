@@ -633,7 +633,7 @@
         if (S.errors.trips) return head + errorBox('המסלולים', 'your itineraries', 'trips');
         if (!S.trips.length) {
             return head + emptyState('🗺️', t('עוד לא שמרתם מסלולים', 'No saved itineraries yet'),
-                t('בנו מסלול יום-אחר-יום בבונה הטיולים ושמרו אותו כאן.', 'Build a day-by-day plan in the Trip Builder and save it here.'),
+                t('בנו מסלול יום אחרי יום בבונה הטיולים ושמרו אותו כאן.', 'Build a day-by-day plan in the Trip Builder and save it here.'),
                 '<a class="btn btn-primary" href="trip-builder.html?new=1">' + esc(t('לבונה הטיולים', 'Open the Trip Builder')) + '</a>');
         }
         return head + '<div class="item-list">' + S.trips.map(function (tr) {

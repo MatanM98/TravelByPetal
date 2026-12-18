@@ -356,7 +356,7 @@
         var status = '';
         if (S.tripId) {
             status = S.dirty ? '<li class="tb-chip unsaved">' + esc(t('יש שינויים שלא נשמרו', 'Unsaved changes')) + '</li>'
-                : '<li class="tb-chip saved">✓ ' + esc(t('שמור באזור האישי', 'Saved to your account')) + '</li>';
+                : '<li class="tb-chip saved">✓ ' + esc(t('נשמר באזור האישי', 'Saved to your account')) + '</li>';
         }
         return '<section class="card tb-overview" aria-labelledby="tbPlanTitle">' +
             '<div class="tb-overview-head"><h2 id="tbPlanTitle" tabindex="-1"><span aria-hidden="true">' + esc(D.emoji) + '</span> ' + esc(planTitle()) + '</h2>' +
@@ -470,11 +470,11 @@
         if (!btn) return;
         btn.disabled = S.saving;
         btn.setAttribute('aria-busy', S.saving ? 'true' : 'false');
-        lbl.textContent = S.saving ? t('שומר…', 'Saving…') : S.tripId && S.dirty ? t('שמירת השינויים', 'Save changes') : S.tripId ? t('שמירה באזור האישי', 'Save to my account') : t('שמירה באזור האישי', 'Save to my account');
+        lbl.textContent = S.saving ? t('שומרים…', 'Saving…') : S.tripId && S.dirty ? t('שמירת השינויים', 'Save changes') : S.tripId ? t('שמירה באזור האישי', 'Save to my account') : t('שמירה באזור האישי', 'Save to my account');
         st.className = 'tb-save-status';
         if (S.tripId && !S.dirty) {
             st.classList.add('ok');
-            st.innerHTML = '✓ ' + esc(t('שמור באזור האישי', 'Saved to your account')) + ' · <a href="dashboard.html#trips">' + esc(t('למסלולים שלי', 'My itineraries')) + '</a>';
+            st.innerHTML = '✓ ' + esc(t('נשמר באזור האישי', 'Saved to your account')) + ' · <a href="dashboard.html#trips">' + esc(t('למסלולים שלי', 'My itineraries')) + '</a>';
         } else if (S.tripId) {
             st.classList.add('warn');
             st.textContent = t('יש שינויים שעוד לא נשמרו', 'You have unsaved changes');

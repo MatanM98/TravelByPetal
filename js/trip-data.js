@@ -197,7 +197,7 @@
                     I('borough', '🥙', 90, 'pp', 'אוכל רחוב בבורו מרקט', 'Street food at Borough Market', 'דוכנים מכל העולם', 'Stalls from around the world'),
                     I('pub', '🍺', 120, 'pp', 'ארוחה בפאב — פיש אנד צ׳יפס', 'Pub dinner — fish & chips', 'חוויה בריטית קלאסית', 'A British classic'),
                     I('dishoom', '🍛', 170, 'pp', 'ארוחה בבית קפה בסגנון בומביי', 'Bombay-style café meal', 'למשל Dishoom', 'e.g. Dishoom'),
-                    I('tea', '🫖', 380, 'pp', 'תה של מנחה במלון קלאסי', 'Afternoon tea at a classic hotel', 'כריכונים, סקונס ועוגות', 'Sandwiches, scones and cakes'),
+                    I('tea', '🫖', 380, 'pp', 'תה של אחר הצהריים במלון קלאסי', 'Afternoon tea at a classic hotel', 'כריכונים, סקונס ועוגות', 'Sandwiches, scones and cakes'),
                     I('finedining', '🍽️', 1200, 'pp', 'ארוחת טעימות במסעדת מישלן', 'Michelin-starred tasting menu', 'לערב מיוחד', 'For a special night', FINE)
                 ],
                 transport: [

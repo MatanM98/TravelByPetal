@@ -602,7 +602,7 @@ function getRecommendation(answers) {
         { key: 'bali', name: 'Bali, Indonesia', emoji: '🌴', vibes: ['relax', 'adventure', 'culture'], climates: ['tropical'], companions: ['couple', 'solo', 'friends'], budgets: ['budget', 'mid'], description: 'Lush temples, stunning rice terraces, world-class surfing, and vibrant nightlife. Bali offers the perfect mix of adventure and serenity.',
             he: { name: 'באלי, אינדונזיה', description: 'מקדשים ירוקים, טרסות אורז מרהיבות, גלישה ברמה עולמית וחיי לילה תוססים — השילוב המושלם של הרפתקה ושלווה.' } },
         { key: 'paris', name: 'Paris, France', emoji: '🗼', vibes: ['romance', 'culture'], climates: ['mild', 'cool'], companions: ['couple', 'solo'], budgets: ['mid', 'premium'], description: 'The city of love, art, and incredible cuisine. Paris enchants with its timeless beauty, world-class museums, and romantic ambiance.',
-            he: { name: 'פריז, צרפת', description: 'עיר האהבה, האמנות והקולינריה. פריז מקסימה ביופייה הנצחי, במוזיאונים המופלאים ובאווירה הרומנטית.' } },
+            he: { name: 'פריז, צרפת', description: 'עיר האהבה, האמנות והקולינריה. פריז מקסימה ביופיה הנצחי, במוזיאונים המופלאים ובאווירה הרומנטית.' } },
         { key: 'santorini', name: 'Santorini, Greece', emoji: '🏛️', vibes: ['romance', 'relax'], climates: ['mild', 'tropical'], companions: ['couple'], budgets: ['mid', 'premium'], description: 'Blue-domed churches, breathtaking caldera views, and legendary sunsets. Santorini is pure Mediterranean magic.',
             he: { name: 'סנטוריני, יוון', description: 'כנסיות עם כיפות כחולות, נופי קלדרה עוצרי נשימה ושקיעות אגדיות — קסם ים-תיכוני טהור.' } },
         { key: 'dubai', name: 'Dubai, UAE', emoji: '🌆', vibes: ['adventure', 'romance'], climates: ['tropical'], companions: ['couple', 'friends', 'family'], budgets: ['premium', 'luxury'], description: 'Futuristic skylines, luxury shopping, desert safaris, and incredible dining. Dubai is where modern extravagance meets Arabian heritage.',
@@ -622,7 +622,7 @@ function getRecommendation(answers) {
         { key: 'new_zealand', name: 'New Zealand', emoji: '🌿', vibes: ['adventure'], climates: ['cool', 'mild'], companions: ['couple', 'friends', 'solo'], budgets: ['premium', 'luxury'], description: 'Dramatic fjords, lush forests, and adrenaline-pumping activities. New Zealand is the adventure capital of the world.',
             he: { name: 'ניו זילנד', description: 'פיורדים דרמטיים, יערות עבותים ופעילויות אדרנלין — בירת ההרפתקאות של העולם.' } },
         { key: 'cancun', name: 'Cancun, Mexico', emoji: '🏖️', vibes: ['relax'], climates: ['tropical'], companions: ['friends', 'family', 'couple'], budgets: ['budget', 'mid'], description: 'White sand beaches, all-inclusive resorts, Mayan ruins, and crystal-clear cenotes. Cancun is the perfect beach getaway.',
-            he: { name: 'קנקון, מקסיקו', description: 'חופים לבנים, אתרי נופש הכל-כלול, חורבות מאיה וסנוטים צלולים — חופשת החוף המושלמת.' } },
+            he: { name: 'קנקון, מקסיקו', description: 'חופים לבנים, אתרי נופש הכול כלול, חורבות מאיה וסנוטים צלולים — חופשת החוף המושלמת.' } },
         { key: 'kenya', name: 'Kenya Safari', emoji: '🦁', vibes: ['adventure'], climates: ['tropical', 'mild'], companions: ['couple', 'family'], budgets: ['premium', 'luxury'], description: 'Witness the Great Migration, spot the Big Five, and experience the raw beauty of the African savanna.',
             he: { name: 'ספארי בקניה', description: 'הנדידה הגדולה, "החמישייה הגדולה" והיופי הפראי של הסוואנה האפריקאית.' } },
         { key: 'lapland', name: 'Lapland, Finland', emoji: '🎅', vibes: ['adventure', 'romance'], climates: ['cold'], companions: ['family', 'couple'], budgets: ['premium'], description: 'Northern lights, husky safaris, glass igloos, and Santa\'s village. Lapland is a magical winter fairy tale come true.',
@@ -1346,10 +1346,10 @@ function generateHebrewResponse(input) {
         return { message: 'אני מארגנת סיורים מודרכים ואטרקציות בכל העולם! 🎫 ספרו לי מה היעד ואמליץ על חוויות מדהימות.', quickReplies: ['דובאי', 'רומא', 'ברצלונה', 'הצעת מחיר'] };
     }
     if (/ירח דבש|חתונה|רומנטי|זוג|חגיגה/i.test(text)) {
-        return { message: 'מזל טוב! 💕 אני מתמחה בטיולי ירח דבש רומנטיים! אתכנן כל פרט — ארוחות ערב הפתעה, חבילות ספא, שדרוגי חדר. מה היעד החלום שלכם?', quickReplies: ['דובאי', 'רומא', 'ברצלונה', 'הצעת מחיר'] };
+        return { message: 'מזל טוב! 💕 אני מתמחה בטיולי ירח דבש רומנטיים! אתכנן כל פרט — ארוחות ערב הפתעה, חבילות ספא, שדרוגי חדר. מה יעד החלומות שלכם?', quickReplies: ['דובאי', 'רומא', 'ברצלונה', 'הצעת מחיר'] };
     }
     if (/משפחה|ילדים|משפחתי|עם הילדים/i.test(text)) {
-        return { message: 'טיולי משפחה זה ההתמחות שלי! 👨‍👩‍👧‍👦 אני ממליצה על דובאי, ברצלונה, לונדון ורומא למשפחות. כמה אתם?', quickReplies: ['דובאי', 'לונדון', 'הצעת מחיר'] };
+        return { message: 'טיולי משפחה הם ההתמחות שלי! 👨‍👩‍👧‍👦 אני ממליצה על דובאי, ברצלונה, לונדון ורומא למשפחות. כמה אתם?', quickReplies: ['דובאי', 'לונדון', 'הצעת מחיר'] };
     }
     if (/חברים|חבר|חברה|קבוצה|גדולה/i.test(text)) {
         return { message: 'טיולים עם חברים זה הכי כיף! 🎉 אני מתכננת גם לקבוצות גדולות — מסלולים מותאמים לכל החבורה. כמה אתם ולאיזה יעד?', quickReplies: ['יעדים פופולריים', 'הצעת מחיר'] };
@@ -1394,7 +1394,7 @@ function generateHebrewResponse(input) {
         return { message: r.about, quickReplies: ['אילו שירותים?', 'יעדים פופולריים', 'וואטסאפ'] };
     }
     if (/כשר|שבת|דתי|כשרות/i.test(text)) {
-        return { message: 'אני מטפלת בכל הנושא! 🕊️ טיסות שלא בשבת, מלונות עם אוכל כשר, ומסלולים מותאמים. ספרו לי את היעד ואתאים הכל!', quickReplies: ['יעדים פופולריים', 'הצעת מחיר'] };
+        return { message: 'אני מטפלת בכל הנושא! 🕊️ טיסות שלא בשבת, מלונות עם אוכל כשר, ומסלולים מותאמים. ספרו לי את היעד ואתאים הכול!', quickReplies: ['יעדים פופולריים', 'הצעת מחיר'] };
     }
     if (/ביטול|לבטל|החזר|שינוי|לשנות/i.test(text)) {
         return { message: 'אני מבינה שתוכניות משתנות! 📋 מדיניות הביטול תלויה בהזמנה. דברו איתי בוואטסאפ ואטפל בזה!', quickReplies: ['וואטסאפ'] };
@@ -1403,7 +1403,7 @@ function generateHebrewResponse(input) {
         return { message: 'אני זמינה! ⏰\nא-ה: 9:00 - 18:00\nו: 9:00 - 13:00\nוואטסאפ: 054-558-1269\n\nאפשר גם להשאיר הודעה ואחזור אליכם! 😊', quickReplies: ['וואטסאפ', 'הצעת מחיר'] };
     }
     if (/סולו|לבד|יחיד|עצמי/i.test(text)) {
-        return { message: 'טיול סולו זה חוויה מדהימה! 🧳 אני ממליצה על וייטנאם, הודו, וברצלונה לטיולים עצמאיים. אני אדאג שהכל מאורגן ובטוח!', quickReplies: ['וייטנאם', 'הודו', 'ברצלונה', 'הצעת מחיר'] };
+        return { message: 'טיול סולו זה חוויה מדהימה! 🧳 אני ממליצה על וייטנאם, הודו, וברצלונה לטיולים עצמאיים. אני אדאג שהכול יהיה מאורגן ובטוח!', quickReplies: ['וייטנאם', 'הודו', 'ברצלונה', 'הצעת מחיר'] };
     }
     if (/בטיחות|בטוח|מסוכן|סכנה/i.test(text)) {
         return { message: 'הבטיחות שלכם חשובה לי! 🛡️ אני ממליצה לבדוק את המלצות המטה לביטחון לאומי לפני כל נסיעה, ואני תמיד מעדכנת לגבי דרישות כניסה. לאיזה יעד חושבים?', quickReplies: ['יעדים פופולריים', 'וואטסאפ'] };
@@ -1421,7 +1421,7 @@ const travelQuotes = [
     { en: '"Life is short and the world is wide."', he: '"החיים קצרים והעולם רחב."' },
     { en: '"Adventure is worthwhile in itself."', he: '"הרפתקה שווה כשלעצמה."' },
     { en: '"Not all who wander are lost."', he: '"לא כל מי שמשוטט הלך לאיבוד."' },
-    { en: '"Travel far enough, you meet yourself."', he: '"תסע מספיק רחוק, ותפגוש את עצמך."' },
+    { en: '"Travel far enough, you meet yourself."', he: '"סעו מספיק רחוק, ותפגשו את עצמכם."' },
     { en: '"To travel is to live."', he: '"לנסוע זה לחיות."' },
     { en: '"Collect moments, not things."', he: '"אספו רגעים, לא דברים."' },
 ];
@@ -1570,8 +1570,8 @@ function generatePackingList() {
             durations: { short: '(3-5 ימים)', week: '(6-10 ימים)', long: '(11+ ימים)' },
             lists: {
                 beach: { title: 'חוף / טרופי', items: ['בגד ים', 'קרם הגנה SPF50', 'כפכפים', 'מגבת חוף', 'כובע', 'שמלת קיץ / מכנסיים קצרים', 'חולצות קלות', 'סנדלים'] },
-                city: { title: 'סיטי ברייק', items: ['נעלי הליכה נוחות', 'מעיל קל', 'תיק גב יומי', 'מטריה מתקפלת', 'ג\'ינס', 'חולצות יפות', 'שמלה/חולצה לערב'] },
-                cold: { title: 'חורף / קור', items: ['מעיל חורף', 'צעיף + כפפות + כובע', 'שכבת בסיס תרמית', 'מגפיים חמים', 'סוודרים', 'גרביים עבות', 'קרם לחות'] },
+                city: { title: 'סיטי ברייק', items: ['נעלי הליכה נוחות', 'מעיל קל', 'תיק גב יומי', 'מטרייה מתקפלת', 'ג\'ינס', 'חולצות יפות', 'שמלה/חולצה לערב'] },
+                cold: { title: 'חורף / קור', items: ['מעיל חורף', 'צעיף + כפפות + כובע', 'שכבת בסיס תרמית', 'מגפיים חמים', 'סוודרים', 'גרביים עבים', 'קרם לחות'] },
                 adventure: { title: 'הרפתקה / טרקים', items: ['נעלי טרקים', 'תיק גב 30L+', 'בקבוק מים', 'פנס ראש', 'מכנסי דריי-פיט', 'חולצות מנדפות', 'מעיל רוח', 'ערכת עזרה ראשונה'] },
             },
             longNote: 'בטיול ארוך — תכננו כביסה באמצע כדי לארוז פחות 🧺',
