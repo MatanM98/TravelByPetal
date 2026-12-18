@@ -38,7 +38,8 @@
             if (s.font) document.documentElement.style.fontSize = (100 + s.font * 10) + '%';
             document.body.classList.toggle('high-contrast', !!s.contrast);
             document.body.classList.toggle('highlight-links', !!s.links);
-            document.body.classList.toggle('dark-mode', !!s.dark);
+            // Pages with charts validated for light backgrounds opt out of dark mode.
+            document.body.classList.toggle('dark-mode', !!s.dark && !document.body.hasAttribute('data-light-only'));
         } catch (e) { /* ignore */ }
     }
 
@@ -51,7 +52,7 @@
         if (label) label.textContent = user ? TBP.t('החשבון שלי', 'My account') : TBP.t('כניסה / הרשמה', 'Sign in');
         var old = document.getElementById('hdrAdminItem');
         if (old) old.remove();
-        if (!user) return;
+        if (!user || !document.getElementById('hdrAccount')) return;
         TBP.getRole().then(function (role) {
             if ((role !== 'admin' && role !== 'agent') || document.getElementById('hdrAdminItem')) return;
             var acct = document.getElementById('hdrAccount');

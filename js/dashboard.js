@@ -557,7 +557,7 @@
         var table = '<table class="quote-items"><thead><tr><th scope="col">' + esc(t('פריט', 'Item')) + '</th><th scope="col" class="num">' + esc(t('מחיר', 'Price')) + '</th></tr></thead>' +
             '<tbody>' + rows + '</tbody><tfoot><tr><th scope="row">' + esc(t('סה״כ', 'Total')) + '</th><td class="num">' + esc(TBP.money(q.total_amount, cur)) + '</td></tr></tfoot></table>';
         var meta = [t('נשלחה ', 'Sent ') + TBP.fmtDate(q.created_at)];
-        if (q.valid_until) meta.push(t('בתוקף עד ', 'Valid until ') + TBP.fmtDate(q.valid_until));
+        if (q.valid_until) meta.push(t('בתוקף עד ', 'Valid until ') + TBP.fmtDate(String(q.valid_until).slice(0, 10)));
         var related = S.requests && q.request_id ? S.requests.filter(function (r) { return r.id === q.request_id; })[0] : null;
         if (related && related.destination) meta.push(related.destination);
         var title = q.description || t('הצעת מחיר', 'Quote');
@@ -629,12 +629,12 @@
     function renderTrips() {
         if (!S.trips) return skeleton(2);
         var head = '<div class="panel-head"><h2>' + esc(t('המסלולים שלי', 'My itineraries')) + '</h2>' +
-            '<a class="btn btn-primary btn-sm" href="trip-builder.html">' + esc(t('מסלול חדש', 'New itinerary')) + '</a></div>';
+            '<a class="btn btn-primary btn-sm" href="trip-builder.html?new=1">' + esc(t('מסלול חדש', 'New itinerary')) + '</a></div>';
         if (S.errors.trips) return head + errorBox('המסלולים', 'your itineraries', 'trips');
         if (!S.trips.length) {
             return head + emptyState('🗺️', t('עוד לא שמרתם מסלולים', 'No saved itineraries yet'),
                 t('בנו מסלול יום-אחר-יום בבונה הטיולים ושמרו אותו כאן.', 'Build a day-by-day plan in the Trip Builder and save it here.'),
-                '<a class="btn btn-primary" href="trip-builder.html">' + esc(t('לבונה הטיולים', 'Open the Trip Builder')) + '</a>');
+                '<a class="btn btn-primary" href="trip-builder.html?new=1">' + esc(t('לבונה הטיולים', 'Open the Trip Builder')) + '</a>');
         }
         return head + '<div class="item-list">' + S.trips.map(function (tr) {
             var title = tr.title || tr.destination || t('מסלול', 'Itinerary');
@@ -851,6 +851,7 @@
                     return;
                 }
                 TBP.track('account_deleted', {});
+                forgetSavedTripDraft();
                 sb.auth.signOut().then(function () { }, function () { }).then(function () {
                     TBP.ss.set('tbp_flash', t('החשבון נמחק. נשמח לראות אתכם שוב!', 'Your account was deleted. Hope to see you again!'));
                     location.href = 'index.html';
@@ -859,9 +860,19 @@
         });
     }
 
+    // The Trip Builder keeps its working copy in this browser. A copy of a saved
+    // itinerary belongs to the account, so it goes when the account signs out.
+    function forgetSavedTripDraft() {
+        try {
+            var d = JSON.parse(TBP.ls.get('tbp_trip_draft') || 'null');
+            if (d && d.tripId) TBP.ls.remove('tbp_trip_draft');
+        } catch (e) { TBP.ls.remove('tbp_trip_draft'); }
+    }
+
     function logout() {
         var btn = el('logoutBtn');
         busy(btn, true, t('יוצאים…', 'Signing out…'));
+        forgetSavedTripDraft();
         sb.auth.signOut().then(function () {
             busy(btn, false);
             cleanUrl();

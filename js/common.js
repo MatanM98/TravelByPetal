@@ -75,7 +75,9 @@
     /* ---------- Formatting ---------- */
     TBP.fmtDate = function (value, withTime) {
         if (!value) return '';
-        var d = new Date(value);
+        // "YYYY-MM-DD" is a calendar day, not a UTC instant: build it in local time so it never shifts by a day
+        var day = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        var d = day ? new Date(+day[1], +day[2] - 1, +day[3]) : new Date(value);
         if (isNaN(d)) return String(value);
         var opts = { day: 'numeric', month: 'short', year: 'numeric' };
         if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
@@ -99,7 +101,8 @@
     TBP.money = function (amount, currency) {
         var n = Number(amount) || 0;
         var sym = CUR[currency || 'ILS'] || (currency ? currency + ' ' : '');
-        return sym + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        var cents = Math.round(Math.abs(n) * 100) % 100 !== 0; // 7500.5 → "7,500.50", 7500 → "7,500"
+        return sym + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
     };
 
     /* ---------- WhatsApp ---------- */
@@ -148,6 +151,7 @@
             [/password should be at least|password.*(short|length)/i, 'הסיסמה חייבת להכיל לפחות 6 תווים', 'Password must be at least 6 characters'],
             [/same.*password|different from the old/i, 'הסיסמה החדשה חייבת להיות שונה מהקודמת', 'The new password must be different from the old one'],
             [/banned/i, 'החשבון חסום. לבירור פנו אלינו בוואטסאפ', 'This account is blocked. Please contact us on WhatsApp'],
+            [/itineraries limit/i, 'אפשר לשמור עד 100 מסלולים — מחקו מסלול ישן ונסו שוב', 'You can keep up to 100 itineraries — delete an old one and try again'],
             [/rate limit|too many|security purposes/i, 'יותר מדי ניסיונות — נסו שוב בעוד כמה דקות', 'Too many attempts — please try again in a few minutes'],
             [/failed to fetch|networkerror|load failed|network request failed/i, 'בעיית תקשורת — בדקו את החיבור לאינטרנט ונסו שוב', 'Network problem — check your connection and try again'],
             [/provider is not enabled|unsupported provider/i, 'ההתחברות עם Google עדיין לא הופעלה', 'Google sign-in is not enabled yet'],

@@ -224,3 +224,25 @@ legend.form-step-title + * { clear: both; }
     }
     .petal, .cursor-glow { display: none !important; }
 }
+
+/* --- Destination card: link into the Trip Builder (room made on the back) --- */
+.dest-card { height: 400px; }
+.dest-card-back h3 { margin-bottom: 12px; }
+.dest-card-back ul { margin-bottom: 12px; }
+.dest-card-back .dest-weather { margin-bottom: 12px; }
+.dest-card-back ul li { padding: 3px 0; }
+/* Hebrew: the check mark belongs at the start (right) of each line, like the heading.
+   (styles.css reversed the row, which pushed the marks and text to the left edge.) */
+[dir="rtl"] .dest-card-back ul li { flex-direction: row; }
+/* Hebrew fonts have no italic; the browser would only slant the letters */
+[dir="rtl"] .dest-weather { font-style: normal; }
+.dest-builder {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 8px; padding: 3px 6px; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); text-decoration: none;
+}
+.dest-builder-text { text-decoration: underline; text-underline-offset: 3px; }
+.dest-builder:hover { color: var(--primary); }
+.dest-builder:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+body.dark-mode .dest-builder { color: #9fd0ea; }
+

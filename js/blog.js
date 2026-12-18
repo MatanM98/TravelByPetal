@@ -108,7 +108,12 @@
 
     function postView() {
         if (!TBP.sb) { errorState(postView); return; }
-        TBP.sb.from('blog_posts').select('*').eq('slug', slug).eq('is_published', true).maybeSingle()
+        // ?preview=1 (from the admin panel) also loads drafts — the database only
+        // returns unpublished posts to staff, so visitors still get "not found".
+        var preview = /[?&]preview=1(&|$)/.test(location.search);
+        var q = TBP.sb.from('blog_posts').select('*').eq('slug', slug);
+        if (!preview) q = q.eq('is_published', true);
+        q.maybeSingle()
             .then(function (res) {
                 if (res.error) { errorState(postView); return; }
                 var p = res.data;
@@ -133,6 +138,7 @@
                 ].filter(Boolean).join('<span aria-hidden="true">·</span>');
                 var wa = TBP.waLink(TBP.t('היי פטל! קראתי את הכתבה "' + title + '" ואשמח לעזרה בתכנון טיול', 'Hi Petal! I read "' + title + '" and would love help planning a trip'));
                 root.innerHTML = back +
+                    (!p.is_published ? '<div class="notice warning" role="status">' + TBP.esc(TBP.t('תצוגה מקדימה: הפוסט עדיין לא פורסם ורק הצוות רואה אותו.', 'Preview: this post is not published yet and only the team can see it.')) + '</div>' : '') +
                     '<article class="prose-card prose post-article page-narrow" style="margin:0 auto">' +
                     '<h1 class="page-title">' + TBP.esc(title) + '</h1>' +
                     '<div class="post-meta">' + meta + '</div>' +
@@ -146,7 +152,7 @@
                     '</div></div></article>';
                 var h1 = root.querySelector('h1');
                 if (h1) { h1.setAttribute('tabindex', '-1'); }
-                TBP.track('blog_view', { slug: String(p.slug).slice(0, 120) });
+                if (p.is_published) TBP.track('blog_view', { slug: String(p.slug).slice(0, 120) });
             }, function () { errorState(postView); });
     }
 

@@ -33,6 +33,7 @@ async function loadDynamicContent() {
             if (grid) {
                 grid.innerHTML = dests.map(d => buildDestCard(d, lang)).join('');
                 initDestCardEffects();
+                addBuilderLinks();
             }
         }
     } catch (e) {
@@ -135,6 +136,13 @@ function initDestCardEffects() {
 function initDestinationGrid() {
     const grid = document.getElementById('destinationsGrid');
     if (!grid) return;
+    addBuilderLinks();
+    // A keyboard user tabbing onto a link on the back of a card must be able to see it.
+    grid.addEventListener('focusin', (e) => {
+        const back = e.target.closest && e.target.closest('.dest-card-back');
+        const card = back && back.closest('.dest-card');
+        if (card && !card.classList.contains('flipped')) flipCard(card, true);
+    });
     grid.addEventListener('click', (e) => {
         if (e.target.closest('.dest-save')) return;
         const cta = e.target.closest('a');
@@ -155,10 +163,30 @@ function initDestinationGrid() {
     });
 }
 
-function flipCard(card) {
+// Purely visual: both faces stay in the accessibility tree, so screen readers
+// get the whole card without flipping (and role="group" takes no pressed state).
+function flipCard(card, viaFocus) {
     const flipped = card.classList.toggle('flipped');
-    card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-    if (flipped) trackEvent('dest_click', { destination: card.dataset.slug || '' });
+    if (flipped && !viaFocus) trackEvent('dest_click', { destination: card.dataset.slug || '' });
+}
+
+// Destinations the Trip Builder has a ready catalogue for (same slugs as js/trip-data.js).
+const BUILDER_DESTS = {
+    dubai: ['דובאי', 'Dubai'], india: ['הודו', 'India'], athens: ['אתונה', 'Athens'], rome: ['רומא', 'Rome'],
+    barcelona: ['ברצלונה', 'Barcelona'], london: ['לונדון', 'London'], vietnam: ['וייטנאם', 'Vietnam']
+};
+function addBuilderLinks() {
+    document.querySelectorAll('.dest-card[data-slug]').forEach(card => {
+        const names = Object.prototype.hasOwnProperty.call(BUILDER_DESTS, card.dataset.slug) ? BUILDER_DESTS[card.dataset.slug] : null;
+        const back = card.querySelector('.dest-card-back');
+        if (!names || !back || back.querySelector('.dest-builder')) return;
+        const a = document.createElement('a');
+        a.className = 'dest-builder';
+        a.href = 'trip-builder.html?dest=' + encodeURIComponent(card.dataset.slug);
+        a.innerHTML = '<span aria-hidden="true">🗺️</span><span class="dest-builder-text">' +
+            TBP.esc(TBP.t('בנו מסלול יומי ל' + names[0], 'Plan ' + names[1] + ' day by day')) + '</span>';
+        back.appendChild(a);
+    });
 }
 
 /* ============================================
@@ -1802,18 +1830,27 @@ function nextFormStep(step) {
 async function initTripForm() {
     const form = document.getElementById('tripForm');
     if (!form) return;
-    // Links from the personal area / trip builder: index.html?dest=Rome#trip-form
-    try {
-        const dest = new URLSearchParams(location.search).get('dest');
-        if (dest) prefillDestination(dest.slice(0, 120));
-    } catch (e) { /* ignore */ }
-    // Pre-fill contact details for signed-in users.
-    const user = await TBP.getUser();
-    if (!user) return;
     const setIfEmpty = (name, v) => {
         const el = form.querySelector(`[name="${name}"]`);
         if (el && !el.value && v) el.value = v;
     };
+    // Links from the personal area / trip builder: index.html?dest=Rome&dates=…#trip-form
+    // (the trip builder hands over its plan summary for the notes field in sessionStorage).
+    try {
+        const params = new URLSearchParams(location.search);
+        const dest = params.get('dest');
+        if (dest) prefillDestination(dest.slice(0, 120));
+        const dates = params.get('dates');
+        if (dates) setIfEmpty('entry.1056874049', dates.slice(0, 120));
+        const notes = TBP.ss.get('tbp_quote_notes');
+        if (notes) {
+            TBP.ss.remove('tbp_quote_notes');
+            setIfEmpty('entry.180413487', notes.slice(0, 4000));
+        }
+    } catch (e) { /* ignore */ }
+    // Pre-fill contact details for signed-in users.
+    const user = await TBP.getUser();
+    if (!user) return;
     setIfEmpty('emailAddress', user.email);
     let profile = null;
     try {

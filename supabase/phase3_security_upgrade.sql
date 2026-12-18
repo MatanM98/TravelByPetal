@@ -14,7 +14,9 @@
 --  4. Admin RPCs: user management, usage analytics.
 --  5. Customer RPCs: my requests, my quotes, respond to a quote,
 --     delete my account.
---  6. Size limits on everything anonymous visitors can insert.
+--  6. Size limits on everything anonymous visitors can insert, and at
+--     most 100 saved itineraries per account.
+--  7. Activity log: who changed what in the admin panel.
 --
 -- AFTER RUNNING: make yourself admin (see the last section).
 -- ============================================================
@@ -38,6 +40,19 @@ CREATE TABLE IF NOT EXISTS public.saved_trips (
     total_estimate NUMERIC(12,2) NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT now(),
     updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Activity log (written only by database triggers / admin functions).
+CREATE TABLE IF NOT EXISTS public.activity_log (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    actor_id UUID,
+    actor_email TEXT NOT NULL DEFAULT '',
+    action TEXT NOT NULL,
+    entity TEXT NOT NULL DEFAULT '',
+    entity_id TEXT NOT NULL DEFAULT '',
+    summary TEXT NOT NULL DEFAULT '',
+    details JSONB
 );
 
 -- Deleting a team member who wrote quotes used to fail (quotes.created_by had
@@ -112,6 +127,22 @@ BEGIN
         EXECUTE format('CREATE TRIGGER trg_%I_updated_at BEFORE UPDATE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.set_updated_at()', t, t);
     END LOOP;
 END $$;
+
+-- Trip Builder: at most 100 saved itineraries per account (keeps one
+-- account from filling the database).
+CREATE OR REPLACE FUNCTION public.saved_trips_limit()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+    IF (SELECT count(*) FROM public.saved_trips WHERE user_id = NEW.user_id) >= 100 THEN
+        RAISE EXCEPTION 'Saved itineraries limit reached (100)';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS trg_saved_trips_limit ON public.saved_trips;
+CREATE TRIGGER trg_saved_trips_limit BEFORE INSERT ON public.saved_trips
+    FOR EACH ROW EXECUTE FUNCTION public.saved_trips_limit();
+REVOKE EXECUTE ON FUNCTION public.saved_trips_limit() FROM PUBLIC, anon, authenticated;
 
 -- Link a trip request to the logged-in user automatically.
 CREATE OR REPLACE FUNCTION public.trip_request_set_user()
@@ -201,7 +232,9 @@ BEGIN
          'char_length(event_type) <= 64 AND char_length(coalesce(page,'''')) <= 500 AND char_length(coalesce(session_id,'''')) <= 100
           AND char_length(coalesce(visitor_id,'''')) <= 100 AND pg_column_size(event_data) <= 4000'),
         ('affiliate_clicks', 'affiliate_clicks_len_chk',
-         'char_length(link_name) <= 100 AND char_length(link_url) <= 1000 AND char_length(coalesce(referrer,'''')) <= 1000 AND char_length(coalesce(session_id,'''')) <= 100')
+         'char_length(link_name) <= 100 AND char_length(link_url) <= 1000 AND char_length(coalesce(referrer,'''')) <= 1000 AND char_length(coalesce(session_id,'''')) <= 100'),
+        ('saved_trips', 'saved_trips_len_chk',
+         'char_length(title) <= 200 AND char_length(destination) <= 200')
     ) AS v(tbl, name, expr) LOOP
         IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = c.name) THEN
             EXECUTE format('ALTER TABLE public.%I ADD CONSTRAINT %I CHECK (%s) NOT VALID', c.tbl, c.name, c.expr);
@@ -221,6 +254,7 @@ CREATE INDEX IF NOT EXISTS idx_chatbot_logs_created ON public.chatbot_logs (crea
 CREATE INDEX IF NOT EXISTS idx_affiliate_clicks_created ON public.affiliate_clicks (created_at);
 CREATE INDEX IF NOT EXISTS idx_quotes_email ON public.quotes (lower(customer_email));
 CREATE INDEX IF NOT EXISTS idx_saved_trips_user ON public.saved_trips (user_id);
+CREATE INDEX IF NOT EXISTS idx_activity_log_created ON public.activity_log (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_saved_dests_user ON public.saved_destinations (user_id);
 
 -- ------------------------------------------------------------
@@ -235,7 +269,7 @@ BEGIN
         SELECT schemaname, tablename, policyname FROM pg_policies
         WHERE schemaname = 'public' AND tablename IN (
             'destinations','testimonials','trip_requests','blog_posts','chatbot_logs','analytics_events',
-            'user_profiles','saved_destinations','affiliate_clicks','quotes','saved_trips')
+            'user_profiles','saved_destinations','affiliate_clicks','quotes','saved_trips','activity_log')
     LOOP
         EXECUTE format('DROP POLICY IF EXISTS %I ON %I.%I', p.policyname, p.schemaname, p.tablename);
     END LOOP;
@@ -252,6 +286,7 @@ ALTER TABLE public.saved_destinations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.affiliate_clicks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.quotes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.saved_trips ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.activity_log ENABLE ROW LEVEL SECURITY;
 
 -- Destinations / testimonials: public reads active rows, staff manage.
 CREATE POLICY "dest_public_read" ON public.destinations FOR SELECT USING (is_active OR (SELECT public.is_staff()));
@@ -312,6 +347,12 @@ CREATE POLICY "saved_trips_staff_read" ON public.saved_trips FOR SELECT USING ((
 -- Quotes: staff only. Customers use get_my_quotes() / respond_to_quote().
 CREATE POLICY "quotes_staff_all" ON public.quotes FOR ALL USING ((SELECT public.is_staff())) WITH CHECK ((SELECT public.is_staff()));
 
+-- Activity log: staff read it; nobody can write or erase it from the browser
+-- (rows are added only by the SECURITY DEFINER functions/triggers below).
+CREATE POLICY "activity_staff_read" ON public.activity_log FOR SELECT USING ((SELECT public.is_staff()));
+GRANT SELECT ON public.activity_log TO authenticated;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.activity_log FROM anon, authenticated;
+
 -- ------------------------------------------------------------
 -- 6. Customer RPCs
 -- ------------------------------------------------------------
@@ -338,7 +379,9 @@ RETURNS TABLE (
 )
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     SELECT q.id, q.created_at, q.request_id, q.description, q.items, q.total_amount, q.currency,
-           CASE WHEN q.status IN ('sent','viewed') AND q.valid_until IS NOT NULL AND q.valid_until < now()
+           -- valid through the whole "valid until" day (Israel time)
+           CASE WHEN q.status IN ('sent','viewed') AND q.valid_until IS NOT NULL
+                     AND (q.valid_until AT TIME ZONE 'Asia/Jerusalem')::date < (now() AT TIME ZONE 'Asia/Jerusalem')::date
                 THEN 'expired' ELSE q.status END,
            q.valid_until, q.notes, q.customer_response_at
     FROM public.quotes q
@@ -373,7 +416,8 @@ BEGIN
     IF q.status NOT IN ('sent', 'viewed') THEN
         RAISE EXCEPTION 'This quote can no longer be answered';
     END IF;
-    IF q.valid_until IS NOT NULL AND q.valid_until < now() THEN
+    IF q.valid_until IS NOT NULL
+       AND (q.valid_until AT TIME ZONE 'Asia/Jerusalem')::date < (now() AT TIME ZONE 'Asia/Jerusalem')::date THEN
         RAISE EXCEPTION 'This quote has expired';
     END IF;
     UPDATE public.quotes SET status = p_response, customer_response_at = now() WHERE id = q.id;
@@ -394,6 +438,8 @@ BEGIN
     IF public.is_admin() AND (SELECT count(*) FROM public.user_profiles WHERE role = 'admin') <= 1 THEN
         RAISE EXCEPTION 'You are the only administrator — appoint another admin first';
     END IF;
+    PERFORM public.log_activity('user.self_delete', 'user', uid::TEXT,
+        (SELECT email FROM auth.users WHERE id = uid), NULL);
     DELETE FROM auth.users WHERE id = uid;
 END;
 $$;
@@ -428,6 +474,7 @@ $$;
 
 CREATE OR REPLACE FUNCTION public.admin_set_user_role(p_user_id UUID, p_role TEXT)
 RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+DECLARE old_role TEXT;
 BEGIN
     IF NOT public.is_admin() THEN
         RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';
@@ -435,13 +482,21 @@ BEGIN
     IF p_role NOT IN ('admin', 'agent', 'customer') THEN
         RAISE EXCEPTION 'Invalid role';
     END IF;
-    IF p_role <> 'admin'
-       AND EXISTS (SELECT 1 FROM public.user_profiles WHERE id = p_user_id AND role = 'admin')
+    IF NOT EXISTS (SELECT 1 FROM auth.users WHERE id = p_user_id) THEN
+        RAISE EXCEPTION 'User not found';
+    END IF;
+    SELECT role INTO old_role FROM public.user_profiles WHERE id = p_user_id;
+    IF p_role <> 'admin' AND old_role = 'admin'
        AND (SELECT count(*) FROM public.user_profiles WHERE role = 'admin') <= 1 THEN
         RAISE EXCEPTION 'Cannot remove the last administrator';
     END IF;
     INSERT INTO public.user_profiles (id, role) VALUES (p_user_id, p_role)
     ON CONFLICT (id) DO UPDATE SET role = EXCLUDED.role;
+    IF old_role IS DISTINCT FROM p_role THEN
+        PERFORM public.log_activity('user.role', 'user', p_user_id::TEXT,
+            (SELECT email FROM auth.users WHERE id = p_user_id),
+            jsonb_build_object('from', COALESCE(old_role, 'customer'), 'to', p_role));
+    END IF;
 END;
 $$;
 
@@ -457,15 +512,21 @@ BEGIN
     UPDATE auth.users
        SET banned_until = CASE WHEN p_banned THEN now() + interval '100 years' ELSE NULL END
      WHERE id = p_user_id;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'User not found';
+    END IF;
     IF p_banned THEN
         DELETE FROM auth.sessions WHERE user_id = p_user_id;
         DELETE FROM auth.refresh_tokens WHERE user_id = p_user_id::TEXT;
     END IF;
+    PERFORM public.log_activity(CASE WHEN p_banned THEN 'user.ban' ELSE 'user.unban' END, 'user', p_user_id::TEXT,
+        (SELECT email FROM auth.users WHERE id = p_user_id), NULL);
 END;
 $$;
 
 CREATE OR REPLACE FUNCTION public.admin_delete_user(p_user_id UUID)
 RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+DECLARE target_email TEXT;
 BEGIN
     IF NOT public.is_admin() THEN
         RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';
@@ -473,7 +534,154 @@ BEGIN
     IF p_user_id = auth.uid() THEN
         RAISE EXCEPTION 'You cannot delete your own account from here';
     END IF;
+    IF EXISTS (SELECT 1 FROM public.user_profiles WHERE id = p_user_id AND role = 'admin')
+       AND (SELECT count(*) FROM public.user_profiles WHERE role = 'admin') <= 1 THEN
+        RAISE EXCEPTION 'Cannot remove the last administrator';
+    END IF;
+    SELECT email INTO target_email FROM auth.users WHERE id = p_user_id;
+    IF target_email IS NULL THEN
+        RAISE EXCEPTION 'User not found';
+    END IF;
     DELETE FROM auth.users WHERE id = p_user_id;
+    PERFORM public.log_activity('user.delete', 'user', p_user_id::TEXT, target_email, NULL);
+END;
+$$;
+
+-- ------------------------------------------------------------
+-- 7b. Activity log writers + data retention
+-- ------------------------------------------------------------
+-- Internal: records one action by the signed-in user. Never blocks the action itself.
+CREATE OR REPLACE FUNCTION public.log_activity(p_action TEXT, p_entity TEXT, p_entity_id TEXT, p_summary TEXT, p_details JSONB DEFAULT NULL)
+RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+BEGIN
+    IF auth.uid() IS NULL THEN
+        RETURN;  -- anonymous visitors and direct SQL are not "activity"
+    END IF;
+    INSERT INTO public.activity_log (actor_id, actor_email, action, entity, entity_id, summary, details)
+    VALUES (auth.uid(),
+            COALESCE((SELECT email FROM auth.users WHERE id = auth.uid()), ''),
+            left(p_action, 64), COALESCE(left(p_entity, 64), ''), COALESCE(left(p_entity_id, 100), ''),
+            COALESCE(left(p_summary, 300), ''), p_details);
+EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'activity log skipped: %', SQLERRM;
+END;
+$$;
+
+-- One trigger for requests, quotes and site content.
+CREATE OR REPLACE FUNCTION public.audit_row_change()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+DECLARE
+    o JSONB;
+    n JSONB;
+    r JSONB;
+    lbl TEXT;
+    kind TEXT;
+    vis TEXT;
+    ignore_cols TEXT[] := ARRAY['status', 'updated_at', 'viewed_at', 'customer_response_at', 'request_id', 'created_by'];
+BEGIN
+    IF auth.uid() IS NULL THEN
+        RETURN NULL;
+    END IF;
+    IF TG_OP <> 'INSERT' THEN o := to_jsonb(OLD); END IF;
+    IF TG_OP <> 'DELETE' THEN n := to_jsonb(NEW); END IF;
+    r := COALESCE(n, o);
+    lbl := COALESCE(NULLIF(r->>'title_he', ''), NULLIF(r->>'full_name', ''), NULLIF(r->>'customer_name', ''),
+                    NULLIF(r->>'author_name', ''), NULLIF(r->>'slug', ''), '');
+    kind := CASE TG_TABLE_NAME WHEN 'trip_requests' THEN 'request' WHEN 'quotes' THEN 'quote' ELSE 'content' END;
+
+    IF TG_OP = 'DELETE' THEN
+        PERFORM public.log_activity(kind || '.delete', TG_TABLE_NAME, o->>'id', lbl, NULL);
+    ELSIF TG_OP = 'INSERT' THEN
+        IF kind <> 'request' THEN  -- new requests are listed in the panel anyway
+            PERFORM public.log_activity(kind || '.create', TG_TABLE_NAME, n->>'id', lbl,
+                CASE WHEN kind = 'quote' THEN jsonb_build_object('status', n->>'status', 'total', n->'total_amount', 'currency', n->>'currency') END);
+        END IF;
+    ELSE
+        IF (o->>'status') IS DISTINCT FROM (n->>'status') THEN
+            PERFORM public.log_activity(kind || '.status', TG_TABLE_NAME, n->>'id', lbl,
+                jsonb_build_object('from', o->>'status', 'to', n->>'status'));
+        END IF;
+        IF kind = 'request' THEN
+            IF (o->>'admin_notes') IS DISTINCT FROM (n->>'admin_notes') THEN
+                PERFORM public.log_activity('request.notes', TG_TABLE_NAME, n->>'id', lbl, NULL);
+            END IF;
+        ELSIF kind = 'quote' THEN
+            IF (o - ignore_cols) IS DISTINCT FROM (n - ignore_cols) THEN
+                PERFORM public.log_activity('quote.update', TG_TABLE_NAME, n->>'id', lbl,
+                    jsonb_build_object('total', n->'total_amount', 'currency', n->>'currency'));
+            END IF;
+        ELSE
+            vis := CASE WHEN TG_TABLE_NAME = 'blog_posts' THEN 'is_published' ELSE 'is_active' END;
+            IF (o->>vis) IS DISTINCT FROM (n->>vis) THEN
+                PERFORM public.log_activity(CASE WHEN (n->>vis)::BOOLEAN THEN 'content.publish' ELSE 'content.unpublish' END,
+                    TG_TABLE_NAME, n->>'id', lbl, NULL);
+            -- reordering alone is logged once by admin_reorder_content(), not per row
+            ELSIF (o - 'updated_at' - 'sort_order') IS DISTINCT FROM (n - 'updated_at' - 'sort_order') THEN
+                PERFORM public.log_activity('content.update', TG_TABLE_NAME, n->>'id', lbl, NULL);
+            END IF;
+        END IF;
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+DO $$
+DECLARE t TEXT;
+BEGIN
+    FOREACH t IN ARRAY ARRAY['trip_requests','quotes','destinations','testimonials','blog_posts'] LOOP
+        EXECUTE format('DROP TRIGGER IF EXISTS trg_%I_audit ON public.%I', t, t);
+        EXECUTE format('CREATE TRIGGER trg_%I_audit AFTER INSERT OR UPDATE OR DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.audit_row_change()', t, t);
+    END LOOP;
+END $$;
+
+-- Data retention: delete old anonymous usage data (admin panel → Settings).
+CREATE OR REPLACE FUNCTION public.admin_purge_old_data(p_months INT)
+RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+DECLARE
+    cutoff TIMESTAMPTZ;
+    n_events BIGINT;
+    n_chat BIGINT;
+    n_clicks BIGINT;
+BEGIN
+    IF NOT public.is_admin() THEN
+        RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';
+    END IF;
+    IF p_months IS NULL OR p_months < 3 OR p_months > 120 THEN
+        RAISE EXCEPTION 'Choose between 3 and 120 months';
+    END IF;
+    cutoff := now() - make_interval(months => p_months);
+    DELETE FROM public.analytics_events WHERE created_at < cutoff;
+    GET DIAGNOSTICS n_events = ROW_COUNT;
+    DELETE FROM public.chatbot_logs WHERE created_at < cutoff;
+    GET DIAGNOSTICS n_chat = ROW_COUNT;
+    DELETE FROM public.affiliate_clicks WHERE created_at < cutoff;
+    GET DIAGNOSTICS n_clicks = ROW_COUNT;
+    PERFORM public.log_activity('data.purge', 'maintenance', '', NULL,
+        jsonb_build_object('months', p_months, 'events', n_events, 'chat', n_chat, 'clicks', n_clicks));
+    RETURN jsonb_build_object('events', n_events, 'chat', n_chat, 'clicks', n_clicks, 'cutoff', cutoff);
+END;
+$$;
+
+-- Reorder destinations / testimonials in one transaction (sort_order = 10, 20, 30…)
+-- and write a single activity-log entry instead of one per row.
+CREATE OR REPLACE FUNCTION public.admin_reorder_content(p_table TEXT, p_ids UUID[])
+RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE i INT;
+BEGIN
+    IF NOT public.is_staff() THEN
+        RAISE EXCEPTION 'Forbidden' USING ERRCODE = '42501';
+    END IF;
+    IF p_table NOT IN ('destinations', 'testimonials') THEN
+        RAISE EXCEPTION 'This list cannot be reordered';
+    END IF;
+    IF p_ids IS NULL OR cardinality(p_ids) = 0 OR cardinality(p_ids) > 500 THEN
+        RAISE EXCEPTION 'Nothing to reorder';
+    END IF;
+    FOR i IN 1 .. cardinality(p_ids) LOOP
+        EXECUTE format('UPDATE public.%I SET sort_order = $1 WHERE id = $2 AND sort_order IS DISTINCT FROM $1', p_table)
+            USING i * 10, p_ids[i];
+    END LOOP;
+    PERFORM public.log_activity('content.reorder', p_table, '', NULL, jsonb_build_object('count', cardinality(p_ids)));
 END;
 $$;
 
@@ -586,9 +794,10 @@ BEGIN
         ),
         'requested_destinations', (
             SELECT COALESCE(jsonb_agg(jsonb_build_object('label', label, 'count', cnt) ORDER BY cnt DESC), '[]'::jsonb)
-            FROM (SELECT initcap(trim(destination)) AS label, count(*) AS cnt FROM public.trip_requests
+            -- "rome" and "Rome" are counted together; the most common spelling is shown
+            FROM (SELECT mode() WITHIN GROUP (ORDER BY trim(destination)) AS label, count(*) AS cnt FROM public.trip_requests
                   WHERE created_at >= since AND COALESCE(trim(destination), '') <> ''
-                  GROUP BY 1 ORDER BY 2 DESC LIMIT 10) x
+                  GROUP BY lower(trim(destination)) ORDER BY 2 DESC LIMIT 10) x
         ),
         'affiliates', (
             SELECT COALESCE(jsonb_agg(jsonb_build_object('label', label, 'count', cnt) ORDER BY cnt DESC), '[]'::jsonb)
@@ -626,6 +835,10 @@ REVOKE ALL ON FUNCTION public.mark_quote_viewed(UUID) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.respond_to_quote(UUID, TEXT) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.delete_my_account() FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.my_verified_email() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_purge_old_data(INT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_reorder_content(TEXT, UUID[]) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.log_activity(TEXT, TEXT, TEXT, TEXT, JSONB) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.audit_row_change() FROM PUBLIC, anon, authenticated;
 
 GRANT EXECUTE ON FUNCTION public.admin_list_users() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_set_user_role(UUID, TEXT) TO authenticated;
@@ -638,6 +851,8 @@ GRANT EXECUTE ON FUNCTION public.mark_quote_viewed(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.respond_to_quote(UUID, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.delete_my_account() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.my_verified_email() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_purge_old_data(INT) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_reorder_content(TEXT, UUID[]) TO authenticated;
 -- is_admin / is_staff / get_my_role / admin_exists stay callable by everyone
 -- (they are used inside RLS policies and only reveal true/false).
 GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
