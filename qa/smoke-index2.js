@@ -115,6 +115,28 @@ async function fillForm(page, email) {
     ok('english_no_errors', errs.length === 0, errs);
     await ctx.close();
   }
+  // ---------- 4. Destination cards: keyboard flip + link into the Trip Builder ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await install(ctx, {});
+    const page = await ctx.newPage(); const errs = watch(page);
+    await page.goto(BASE + 'index.html', { waitUntil: 'networkidle' }); await page.waitForTimeout(900);
+    const links = await page.$$eval('.dest-card .dest-builder', as => as.map(a => ({ slug: a.closest('.dest-card').dataset.slug, href: a.getAttribute('href'), text: a.textContent.trim() })));
+    ok('cards_builder_links', links.length === 7 && links.every(l => l.href === 'trip-builder.html?dest=' + l.slug) && links.some(l => /בנו מסלול יומי לרומא/.test(l.text)), links);
+    const since = (await sql('select now() t'))[0].t;
+    await page.focus('.dest-card[data-slug="rome"] .dest-builder'); await page.waitForTimeout(900);
+    const st = await page.evaluate(() => { const c = document.querySelector('.dest-card[data-slug="rome"]'); return { flipped: c.classList.contains('flipped'), pressed: c.hasAttribute('aria-pressed'), focus: document.activeElement.className }; });
+    ok('focus_flips_card', st.flipped && !st.pressed && st.focus === 'dest-builder', st);
+    await page.click('.dest-card[data-slug="london"] .dest-card-front'); await page.waitForTimeout(1500);
+    const ev = await sql("select event_data->>'destination' d from analytics_events where event_type='dest_click' and created_at >= $1", [since]);
+    ok('click_tracked_focus_not', ev.some(e => e.d === 'london') && !ev.some(e => e.d === 'rome'), ev);
+    await page.click('.dest-card[data-slug="rome"] .dest-builder');
+    await page.waitForURL(/trip-builder\.html/); await page.waitForTimeout(1200);
+    const tb = await page.evaluate(() => ({ title: (document.getElementById('tbPlanTitle') || {}).textContent || '', days: document.querySelectorAll('.tb-day').length, dest: document.getElementById('tbDest').value }));
+    ok('builder_opens_with_dest', tb.dest === 'rome' && tb.days === 5 && /רומא/.test(tb.title), tb);
+    ok('cards_no_errors', errs.length === 0, errs);
+    await ctx.close();
+  }
   console.log(JSON.stringify(out, null, 1));
   console.log(fails.length ? 'FAILURES: ' + fails.join(', ') : 'ALL PASS');
   await browser.close();

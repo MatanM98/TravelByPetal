@@ -19,3 +19,22 @@ with the local JWT secret) — not committed on purpose.
 | `smoke-pages.js` | privacy / accessibility / blog |
 | `smoke-dashboard.js` | personal area: sign-up, confirm, reset, quotes, delete account |
 | `audit-latin.js` | untranslated strings per language |
+| `smoke-admin.js` | admin panel: access gate, every section, user management, quotes, content, settings (163 checks) |
+| `audit-check.js` | admin activity log / audit triggers |
+| `smoke-trip-builder.js` | Trip Builder end to end: plan, prices, dialogs, undo, save/load, drafts, English, phone, a11y (153 checks) |
+| `test-bot.js` | WhatsApp bot + `/api/chat` offline (mock Meta + Gemini): signatures, replies, CORS, limits, privacy (42 checks) |
+| `test-bot-browser.js` | the site's chat widget against the real server (mock Gemini) |
+| `test-edge.ts` | `supabase/functions/chat` under Deno (13 checks) |
+| `up.sh` | (re)starts the local stack if the container restarted |
+
+## Running
+
+```bash
+./up.sh                                  # local stack
+node rls-tests.js                        # any suite: node <file>
+cd ../whatsapp-bot && npm ci && cd ../qa
+NODE_PATH=../whatsapp-bot/node_modules node test-bot.js
+CHAT_NO_SERVE=1 GEMINI_API_KEY=k GEMINI_API_BASE=http://127.0.0.1:4811 deno run --allow-net --allow-env --allow-read test-edge.ts
+```
+
+Suites create their own users and delete them at the end. Last full run: every suite passed.

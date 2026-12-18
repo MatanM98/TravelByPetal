@@ -1,0 +1,30 @@
+const calls: any[] = [];
+let mode = "ok";
+const mock = Deno.serve({ port: 4811, onListen() {} }, async (req) => {
+  calls.push({ url: req.url, key: req.headers.get("x-goog-api-key"), body: await req.json() });
+  if (mode === "500") return new Response("{}", { status: 500 });
+  return Response.json({ candidates: [{ content: { parts: [{ text: "Hello from Petal" }] } }] });
+});
+const { handler, toTurns } = await import(new URL("../supabase/functions/chat/index.ts", import.meta.url).href);
+const O = "https://matanm98.github.io";
+const req = (body: unknown, origin: string | null = O, method = "POST") =>
+  handler(new Request("http://x/chat", { method, headers: { "content-type": "application/json", ...(origin ? { origin } : {}), "x-forwarded-for": "1.2.3.4" }, body: method === "POST" ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined }));
+const res: Record<string, boolean> = {};
+let r = await req({ message: "hi" }, "https://evil.example"); res.bad_origin = r.status === 403 && !r.headers.get("access-control-allow-origin");
+r = await req(null, O, "OPTIONS"); res.preflight = r.status === 204 && r.headers.get("access-control-allow-origin") === O;
+r = await req(null, O, "GET"); res.get_405 = r.status === 405;
+r = await req({}); res.missing = r.status === 400;
+r = await req({ message: "x".repeat(501) }); res.too_long = r.status === 413;
+r = await req("{bad"); res.bad_json = r.status === 400;
+r = await req({ message: "hello", lang: "en", history: [{ role: "assistant", content: "a0" }, { role: "user", content: "u1" }, { role: "assistant", content: "a1" }] });
+let j = await r.json(); const c = calls.at(-1);
+res.ai = j.ai === true && j.reply === "Hello from Petal";
+res.key_header = c.key === "k" && !c.url.includes("key=");
+res.turns = JSON.stringify(c.body.contents.map((t: any) => t.role)) === '["user","model","user"]';
+res.system = /NEVER invent prices/.test(c.body.systemInstruction.parts[0].text);
+mode = "500"; r = await req({ message: "hello" }); j = await r.json(); res.fallback = j.fallback === true;
+let last = 0; for (let i = 0; i < 25; i++) last = (await req({ message: "m" })).status; res.rate_limit = last === 429;
+res.turns_merge = toTurns([{ role: "user", content: "a" }], "b").length === 1;
+console.log(res); const failed = Object.entries(res).filter(([, v]) => !v).map(([k]) => k);
+console.log(failed.length ? "FAILURES: " + failed : `ALL ${Object.keys(res).length} PASS`);
+await mock.shutdown(); Deno.exit(failed.length ? 1 : 0);
