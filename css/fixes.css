@@ -1,0 +1,248 @@
+/* =========================================================
+   Travel By Petal — QA fixes (loaded last, after modern.css)
+   ========================================================= */
+
+/* --- Keyboard focus is always visible --- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2d8bb8;
+    outline-offset: 2px;
+}
+
+/* --- Navigation ---
+   The menu grew (account link, admin link), so: links never wrap,
+   and the hamburger menu is used below 1240px (tablets / small laptops)
+   instead of letting the desktop row break into two lines. */
+.nav-links a,
+.nav-links .lang-toggle { white-space: nowrap; }
+
+@media (min-width: 1241px) {
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 0.86rem; }
+}
+@media (min-width: 1400px) {
+    .nav-links { gap: 22px; }
+}
+
+@media (max-width: 1240px) {
+    .nav-toggle { display: flex; }
+    .nav-links,
+    [dir="rtl"] .nav-links {
+        display: none;
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 24px 24px;
+        gap: 2px;
+        background: #ffffff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: var(--shadow-lg, 0 12px 32px rgba(0,0,0,.12));
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        border-top: 1px solid rgba(15, 60, 90, 0.08);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a {
+        padding: 12px 16px !important;
+        display: block;
+        border-radius: var(--radius-sm, 10px);
+        font-size: 1rem;
+    }
+    .nav-links a:not(.nav-cta)::after { display: none; }
+    .nav-links a:hover { background: rgba(91, 164, 201, 0.08); }
+    .nav-links a,
+    .nav-links .lang-toggle { width: 100%; box-sizing: border-box; }
+    [dir="rtl"] .nav-links a { text-align: right; }
+    .nav-links .nav-cta { text-align: center !important; margin-top: 4px; }
+    .nav-links .lang-toggle { justify-content: center; margin-top: 6px; }
+    body.nav-open { overflow: hidden; }
+    /* floating widgets must not cover the open menu */
+    body.nav-open .a11y-toolbar,
+    body.nav-open .whatsapp-float,
+    body.nav-open .chatbot-toggle,
+    body.nav-open #chatbotToggle { opacity: 0; pointer-events: none; }
+    body.dark-mode .nav-links { background: #16212c; }
+}
+
+.nav-account { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.nav-admin { color: var(--accent-dark, #a8821f) !important; font-weight: 700 !important; }
+
+/* --- Chat: keep line breaks, wrap long links, room for "waking up" note --- */
+.chat-message {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.chat-message a { overflow-wrap: anywhere; text-decoration: underline; }
+.chat-message strong { font-weight: 700; }
+.chat-typing { max-width: 260px; align-items: center; flex-wrap: wrap; }
+.chat-typing-note { font-size: 0.75rem; color: var(--text-light, #667); margin-inline-start: 6px; }
+#chatbotSend[disabled] { opacity: 0.55; cursor: progress; }
+
+/* --- Destination cards: save (♥) button --- */
+.dest-card { position: relative; }
+.dest-save {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+.dest-save svg path { fill: none; stroke: #e0245e; stroke-width: 2; }
+.dest-save.saved svg path { fill: #e0245e; }
+.dest-save:hover { transform: scale(1.08); }
+
+/* --- Testimonial dots (24px touch targets) --- */
+.testimonial-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 14px;
+    direction: ltr;
+}
+.testimonial-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.testimonial-dot::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: rgba(45, 139, 184, 0.28);
+    transition: background 0.2s;
+}
+.testimonial-dot.active::before { background: var(--primary, #2d8bb8); inset: 7px; }
+
+/* --- Trip form: fieldsets, accessible radio pills, LTR fields --- */
+fieldset.form-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend.form-step-title { float: left; width: 100%; padding: 0 0 10px; }
+legend.form-step-title + * { clear: both; }
+.form-field .form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+.radio-option { position: relative; }
+.radio-option input[type="radio"] {
+    display: inline-block !important;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+.radio-option input[type="radio"]:focus-visible + span {
+    outline: 3px solid #2d8bb8;
+    outline-offset: 2px;
+}
+.form-field input[dir="ltr"] { direction: ltr; }
+[dir="rtl"] .form-field input[dir="ltr"] { text-align: right; }
+#tripForm[dir="ltr"] .form-field input:not([dir]),
+#tripForm[dir="ltr"] .form-field select,
+#tripForm[dir="ltr"] .form-field textarea { direction: ltr; text-align: left; }
+.form-field input:not(:placeholder-shown):invalid { border-color: #d14343 !important; }
+.form-privacy-note { font-size: 0.82rem; color: var(--text-light); margin: 0 0 14px; }
+.form-privacy-note a,
+.form-success-account a { color: var(--primary); font-weight: 600; text-decoration: underline; }
+.form-success-account { font-size: 0.95rem; margin-bottom: 8px !important; }
+.form-submit[disabled] { opacity: 0.7; cursor: progress; }
+
+/* --- Quiz result: three buttons wrap nicely --- */
+.result-card .btn { margin: 4px; }
+.quiz-option[aria-pressed="true"] { outline: none; }
+
+/* --- Budget calculator disclaimer --- */
+.calc-disclaimer { display: block; font-size: 0.78rem; opacity: 0.8; margin-top: 6px; }
+
+/* --- Tools --- */
+.weather-selects { display: flex; gap: 8px; }
+.weather-selects select { flex: 1; min-width: 0; }
+.fx-attribution { display: block; font-size: 0.72rem; color: var(--text-lighter, #8a99a6); margin-top: 4px; }
+.packing-checklist { list-style: none; padding: 0; margin: 6px 0 12px; }
+.packing-checklist li { margin: 4px 0; }
+.packing-checklist li::before { content: none !important; }
+.packing-checklist label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.packing-checklist input { width: 18px; height: 18px; accent-color: var(--primary, #2d8bb8); flex-shrink: 0; }
+.packing-checklist input:checked + span { text-decoration: line-through; opacity: 0.6; }
+.packing-note { font-size: 0.85rem; color: var(--text-light); margin-top: 8px; }
+
+/* --- Footer legal links --- */
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    justify-content: center;
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
+.footer-legal a { color: inherit; opacity: 0.85; text-decoration: underline; }
+.footer-legal a:hover { opacity: 1; }
+.a11y-statement-link {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--primary, #2d8bb8);
+    text-decoration: underline;
+}
+
+/* --- Respect "reduce motion" --- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .petal, .cursor-glow { display: none !important; }
+}
+
+/* --- Destination card: link into the Trip Builder (room made on the back) --- */
+.dest-card { height: 400px; }
+.dest-card-back h3 { margin-bottom: 12px; }
+.dest-card-back ul { margin-bottom: 12px; }
+.dest-card-back .dest-weather { margin-bottom: 12px; }
+.dest-card-back ul li { padding: 3px 0; }
+/* Hebrew: the check mark belongs at the start (right) of each line, like the heading.
+   (styles.css reversed the row, which pushed the marks and text to the left edge.) */
+[dir="rtl"] .dest-card-back ul li { flex-direction: row; }
+/* Hebrew fonts have no italic; the browser would only slant the letters */
+[dir="rtl"] .dest-weather { font-style: normal; }
+.dest-builder {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 8px; padding: 3px 6px; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); text-decoration: none;
+}
+.dest-builder-text { text-decoration: underline; text-underline-offset: 3px; }
+.dest-builder:hover { color: var(--primary); }
+.dest-builder:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+body.dark-mode .dest-builder { color: #9fd0ea; }
+

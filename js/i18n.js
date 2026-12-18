@@ -32,6 +32,7 @@ const translations = {
         'hero.stat2': 'יעדים',
         'hero.stat3': 'שנות ניסיון',
         'hero.explore': 'גלו',
+        'hero.quote': '"העולם הוא ספר, ומי שלא נוסע קורא רק עמוד אחד."',
 
         // Services
         'services.title': 'השירותים שלנו',
@@ -203,17 +204,8 @@ const translations = {
         'calc.food': 'אוכל ותחבורה',
         'calc.cta': 'קבלו הצעת מחיר מדויקת בוואטסאפ',
 
-        // Testimonials
+        // Testimonials (the reviews themselves are real Google reviews — never overwritten)
         'test.title': 'מה המטיילים שלי אומרים',
-        'test.1.text': '"Travel By Petal הפכו את ירח הדבש שלנו לקסום ממש. כל פרט היה מושלם — משדרוג החדר המפתיע ועד ארוחת הערב בשקיעה על החוף. לעולם לא נזמין אצל אף אחד אחר!"',
-        'test.1.name': 'שרה ודוד',
-        'test.1.trip': 'ירח דבש במלדיביים',
-        'test.2.text': '"לקחתי את המשפחה שלי בת 5 נפשות לבאלי והכל היה מאורגן בצורה מושלמת. הילדים אהבו כל פעילות, ואנחנו ההורים באמת הצלחנו לנוח! חופשת המשפחה הכי טובה אי פעם."',
-        'test.2.name': 'מיכאל כ.',
-        'test.2.trip': 'טיול משפחתי לבאלי',
-        'test.3.text': '"היה לי תקציב מצומצם אבל עדיין רציתי טיול אירופאי מדהים. Petal מצאו לי עסקאות מדהימות ויצרו מסלול שלעולם לא הייתי יכולה לתכנן בעצמי. מעל ומעבר!"',
-        'test.3.name': 'רחל ל.',
-        'test.3.trip': 'טיול חסכוני לאירופה',
 
         // About
         'about.title': 'אודות',
@@ -276,6 +268,13 @@ const translations = {
         'dest.london.title': 'לונדון',
         'dest.vietnam.title': 'וייטנאם',
 
+        // Per-destination tag + call-to-action (matched by the card's data-slug)
+        'dest.dubai.tag': 'יוקרה', 'dest.india.tag': 'הרפתקה', 'dest.athens.tag': 'היסטוריה',
+        'dest.rome.tag': 'תרבות', 'dest.barcelona.tag': 'תוסס', 'dest.london.tag': 'קלאסי', 'dest.vietnam.tag': 'אקזוטי',
+        'dest.dubai.cta': 'גלו אטרקציות בדובאי', 'dest.india.cta': 'תכננו טיול להודו', 'dest.athens.cta': 'תכננו טיול לאתונה',
+        'dest.rome.cta': 'תכננו טיול לרומא', 'dest.barcelona.cta': 'תכננו טיול לברצלונה', 'dest.london.cta': 'תכננו טיול ללונדון',
+        'dest.vietnam.cta': 'תכננו טיול לווייטנאם',
+
         // Booking form section
         'form.title': 'תכנון הטיול שלכם מתחיל כאן',
         'form.subtitle': 'מלאו את הטופס הקצר ואחזור אליכם עם הצעת מחיר מותאמת אישית',
@@ -328,35 +327,67 @@ const hebrewChatbot = {
     }
 };
 
-function toggleLanguage() {
-    currentLang = currentLang === 'en' ? 'he' : 'en';
-    applyLanguage(currentLang);
+const WA_BASE = 'https://wa.me/' + ((window.TBP_CONFIG && window.TBP_CONFIG.WHATSAPP_NUMBER) || '972545581269');
 
-    // Update toggle button
-    const flag = document.getElementById('langFlag');
-    const label = document.getElementById('langLabel');
-    if (currentLang === 'he') {
-        flag.innerHTML = '&#127468;&#127463;'; // UK flag
-        label.textContent = 'English';
-    } else {
-        flag.innerHTML = '&#127470;&#127473;'; // Israel flag
-        label.textContent = 'עברית';
-    }
+function storeLang(lang) {
+    try { sessionStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
+}
+
+function storedLang() {
+    let v = null;
+    try { v = sessionStorage.getItem('lang'); } catch (e) { /* ignore */ }
+    if (!v) { try { v = localStorage.getItem('lang'); } catch (e) { /* ignore */ } }
+    return v === 'en' ? 'en' : 'he';
+}
+
+// Switching reloads the page: the markup is English, Hebrew is applied on load.
+function toggleLanguage() {
+    storeLang(currentLang === 'en' ? 'he' : 'en');
+    location.reload();
 }
 
 function applyLanguage(lang) {
     const html = document.documentElement;
-
     if (lang === 'he') {
+        currentLang = 'he';
         html.setAttribute('dir', 'rtl');
         html.setAttribute('lang', 'he');
-        sessionStorage.setItem('lang', 'he');
         applyHebrewTranslations();
     } else {
+        currentLang = 'en';
         html.setAttribute('dir', 'ltr');
         html.setAttribute('lang', 'en');
-        restoreEnglish();
+        applyEnglishUI();
     }
+}
+
+// Generic attributes used by newer markup:
+//   data-he / data-he-placeholder / data-he-aria / data-he-title  → Hebrew text
+//   data-en / data-en-placeholder / data-en-aria                  → English text (Hebrew-only blocks, e.g. the form)
+//   data-wa-he → Hebrew pre-filled WhatsApp message for that link
+function applyAttrTranslations(lang) {
+    const sfx = lang === 'he' ? 'he' : 'en';
+    document.querySelectorAll('[data-' + sfx + ']').forEach(el => { el.textContent = el.getAttribute('data-' + sfx); });
+    document.querySelectorAll('[data-' + sfx + '-placeholder]').forEach(el => { el.placeholder = el.getAttribute('data-' + sfx + '-placeholder'); });
+    document.querySelectorAll('[data-' + sfx + '-aria]').forEach(el => { el.setAttribute('aria-label', el.getAttribute('data-' + sfx + '-aria')); });
+    document.querySelectorAll('[data-' + sfx + '-title]').forEach(el => { el.setAttribute('title', el.getAttribute('data-' + sfx + '-title')); });
+    if (lang === 'he') {
+        document.querySelectorAll('a[data-wa-he]').forEach(a => {
+            a.href = WA_BASE + '?text=' + encodeURIComponent(a.getAttribute('data-wa-he'));
+        });
+    }
+}
+
+function applyEnglishUI() {
+    applyAttrTranslations('en');
+    const flag = document.getElementById('langFlag');
+    const label = document.getElementById('langLabel');
+    if (flag) flag.innerHTML = '&#127470;&#127473;';
+    if (label) label.textContent = 'עברית';
+    const form = document.getElementById('tripForm');
+    if (form) form.setAttribute('dir', 'ltr');
+    if (document.documentElement.dataset.titleEn) document.title = document.documentElement.dataset.titleEn;
 }
 
 function applyHebrewTranslations() {
@@ -389,6 +420,8 @@ function applyHebrewTranslations() {
     if (statLabels[1]) statLabels[1].textContent = t['hero.stat2'];
     if (statLabels[2]) statLabels[2].textContent = t['hero.stat3'];
     if (scrollText) scrollText.textContent = t['hero.explore'];
+    const heroQuote = document.getElementById('heroQuote');
+    if (heroQuote) heroQuote.textContent = t['hero.quote'];
 
     // Services
     const servicesTitle = document.querySelector('.services .section-title');
@@ -430,11 +463,10 @@ function applyHebrewTranslations() {
     if (destTitle) destTitle.textContent = t['dest.title'];
     if (destSubtitle) destSubtitle.textContent = t['dest.subtitle'];
 
-    const destKeys = ['dubai', 'india', 'athens', 'rome', 'barcelona', 'london', 'vietnam'];
-    const destCards = document.querySelectorAll('.dest-card');
-    destCards.forEach((card, i) => {
-        const key = destKeys[i];
-        if (!key) return;
+    const destCards = document.querySelectorAll('.dest-card[data-slug]');
+    destCards.forEach(card => {
+        const key = card.getAttribute('data-slug');
+        if (!t[`dest.${key}.title`]) return;
 
         // Front
         const frontH3 = card.querySelector('.dest-card-front h3');
@@ -451,17 +483,19 @@ function applyHebrewTranslations() {
         }
 
         const weather = card.querySelector('.dest-weather');
-        if (weather) weather.textContent = t[`dest.${key}.time`];
+        if (weather && t[`dest.${key}.time`]) weather.textContent = t[`dest.${key}.time`];
+
+        const tag = card.querySelector('.dest-tag');
+        if (tag && t[`dest.${key}.tag`]) tag.textContent = t[`dest.${key}.tag`];
 
         const bookBtn = card.querySelector('.btn-small');
-        if (bookBtn) bookBtn.textContent = t['dest.book'];
-    });
-
-    // Tags
-    const tags = document.querySelectorAll('.dest-tag');
-    const tagKeys = ['dest.luxury', 'dest.adventure', 'dest.history', 'dest.culture', 'dest.vibrant', 'dest.classic', 'dest.exotic'];
-    tags.forEach((tag, i) => {
-        if (t[tagKeys[i]]) tag.textContent = t[tagKeys[i]];
+        if (bookBtn) {
+            bookBtn.textContent = t[`dest.${key}.cta`] || t['dest.book'];
+            if (bookBtn.href.indexOf('wa.me/') !== -1) {
+                bookBtn.href = WA_BASE + '?text=' + encodeURIComponent('היי פטל! אשמח לתכנן טיול ל' + t[`dest.${key}.title`] + ' 😊');
+            }
+        }
+        card.setAttribute('aria-label', t[`dest.${key}.title`]);
     });
 
     // Quiz
@@ -562,16 +596,6 @@ function applyHebrewTranslations() {
     const testTitle = document.querySelector('.testimonials .section-title');
     if (testTitle) testTitle.textContent = t['test.title'];
 
-    const testCards = document.querySelectorAll('.testimonial-card');
-    testCards.forEach((card, i) => {
-        const num = i + 1;
-        const p = card.querySelector('p');
-        const name = card.querySelector('.testimonial-author strong');
-        const trip = card.querySelector('.testimonial-author span');
-        if (p && t[`test.${num}.text`]) p.textContent = t[`test.${num}.text`];
-        if (name && t[`test.${num}.name`]) name.textContent = t[`test.${num}.name`];
-        if (trip && t[`test.${num}.trip`]) trip.textContent = t[`test.${num}.trip`];
-    });
 
     // About
     const aboutTitle = document.querySelector('.about .section-title');
@@ -754,28 +778,21 @@ function applyHebrewTranslations() {
     if (stickyText) stickyText.textContent = 'מוכנים לתכנן את טיול החלומות?';
     if (stickyBtn) stickyBtn.textContent = 'הצעת מחיר חינם';
 
-    // Reset chatbot to Hebrew
-    switchChatbotLanguage('he');
+    applyAttrTranslations('he');
+    if (document.documentElement.dataset.titleHe) document.title = document.documentElement.dataset.titleHe;
+
+    const flag = document.getElementById('langFlag');
+    const label = document.getElementById('langLabel');
+    if (flag) flag.innerHTML = '&#127468;&#127463;';
+    if (label) label.textContent = 'English';
 
     document.body.classList.add('lang-he');
 }
 
-// Store original English text for restoration
-const englishCache = {};
-let englishCached = false;
-
-function cacheEnglish() {
-    if (englishCached) return;
-
-    // We'll just reload the page for simplicity — a more complex approach
-    // would cache every single text node. Since this is a static site,
-    // reloading is fast and reliable.
-    englishCached = true;
-}
-
-function restoreEnglish() {
-    // Set flag so on reload, Hebrew won't be re-applied
-    sessionStorage.setItem('lang', 'en');
-    document.body.classList.remove('lang-he');
-    location.reload();
-}
+// Apply the stored language right away (this script is loaded at the end of
+// <body>, so the whole page is already parsed) — avoids a flash of English.
+(function autoApplyLanguage() {
+    const run = () => applyLanguage(storedLang());
+    if (document.body && document.getElementById('navLinks')) run();
+    else document.addEventListener('DOMContentLoaded', run);
+})();

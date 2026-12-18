@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-title-he="Travel By Petal | סוכנת נסיעות בוטיק ברעננה — תכנון טיולים אישי" data-title-en="Travel By Petal | Your Dream Vacation Starts Here | Ra'anana, Israel">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel By Petal | Your Dream Vacation Starts Here | Ra'anana, Israel</title>
-    <meta name="description" content="Travel By Petal - Your boutique travel agency in Ra'anana, Israel. Personalized vacation packages, honeymoons, family trips, and adventure travel worldwide. Contact us on WhatsApp!">
-    <meta name="keywords" content="Travel By Petal, travel agency, Ra'anana, Israel, vacation packages, honeymoon, family travel, adventure travel, flight deals">
+    <script>try{var l=sessionStorage.getItem('lang')||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+    <title>Travel By Petal | סוכנת נסיעות בוטיק ברעננה — תכנון טיולים אישי</title>
+    <meta name="description" content="Travel By Petal — סוכנת נסיעות בוטיק ברעננה. תכנון טיולים אישי יום אחרי יום, הזמנת טיסות ומלונות, ירח דבש וטיולי משפחות לכל העולם, עם ליווי צמוד בוואטסאפ.">
+    <meta name="keywords" content="סוכנת נסיעות, סוכנות נסיעות רעננה, תכנון טיול, ירח דבש, טיול משפחתי, Travel By Petal, travel agency Israel">
+    <meta name="theme-color" content="#2d8bb8">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232d8bb8'/%3E%3Cpath d='M14 36l36-14-6 8 6 2-6 4 2 10-10-8-6 6v-8z' fill='%23fff'/%3E%3C/svg%3E">
     <meta name="author" content="Travel By Petal">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="lAiQgI8A7XIu_owvcU94SukY622yoqvTraBZhFdZ9gY" />
     <link rel="canonical" href="https://matanm98.github.io/TravelByPetal/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Travel By Petal | Your Dream Vacation Starts Here">
-    <meta property="og:description" content="Boutique travel agency in Ra'anana, Israel. Personalized vacation packages worldwide.">
+    <meta property="og:title" content="Travel By Petal | סוכנת נסיעות בוטיק ברעננה">
+    <meta property="og:description" content="תכנון טיולים אישי, הזמנות וליווי צמוד לאורך כל הדרך — לכל יעד בעולם.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://matanm98.github.io/TravelByPetal/">
-    <meta property="og:locale" content="en_IL">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:locale:alternate" content="en_US">
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -39,8 +45,8 @@
         },
         "areaServed": "Worldwide",
         "priceRange": "$$",
-        "openingHours": "Su-Th 09:00-18:00",
-        "sameAs": []
+        "openingHours": ["Su-Th 09:00-18:00", "Fr 09:00-13:00"],
+        "sameAs": ["https://www.instagram.com/Travel.by.petal", "https://linktr.ee/travel.by.petal"]
     }
     </script>
 
@@ -51,6 +57,7 @@
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/fixes.css">
 </head>
 <body>
 
@@ -61,12 +68,12 @@
     <div class="petals-container" id="petalsContainer" aria-hidden="true"></div>
 
     <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link" data-he="דילוג לתוכן הראשי">Skip to main content</a>
 
     <!-- Navigation -->
-    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation" data-he-aria="ניווט ראשי">
         <div class="nav-container">
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="Travel By Petal">
                 <svg class="logo-icon" viewBox="0 0 200 55" width="200" height="55">
                     <!-- Airplane -->
                     <g transform="translate(155,8) rotate(-30)">
@@ -80,7 +87,7 @@
                     <text x="110" y="36" font-family="'Dancing Script', cursive" font-size="30" font-weight="700" fill="#5ba4c9">Petal</text>
                 </svg>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" data-he-aria="פתיחת תפריט">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
@@ -91,8 +98,9 @@
                 <li><a href="#destinations" data-i18n="nav.destinations">Popular Destinations</a></li>
                 <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact</a></li>
                 <li><a href="#affiliate-tools" data-i18n="nav.tools">Self-Service Tools</a></li>
+                <li class="nav-account-item"><a href="dashboard.html" class="nav-account" id="navAccount"><span aria-hidden="true">👤</span> <span id="navAccountLabel" data-he="כניסה / הרשמה">Sign in</span></a></li>
                 <li>
-                    <button class="lang-toggle" id="langToggle" aria-label="Switch language" onclick="toggleLanguage()">
+                    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language" data-he-aria="מעבר לאנגלית (English)" onclick="toggleLanguage()">
                         <span class="lang-flag" id="langFlag">&#127468;&#127463;</span>
                         <span class="lang-label" id="langLabel">English</span>
                     </button>
@@ -113,7 +121,7 @@
             <p class="hero-quote" id="heroQuote">"The world is a book, and those who do not travel read only one page."</p>
             <div class="hero-buttons">
                 <a href="#trip-form" class="btn btn-primary">Start Planning Your Trip</a>
-                <a href="https://wa.me/972545581269?text=Hi!%20I'm%20interested%20in%20planning%20a%20trip%20with%20Travel%20By%20Petal!" class="btn btn-secondary" target="_blank" rel="noopener">
+                <a href="https://wa.me/972545581269?text=Hi!%20I'm%20interested%20in%20planning%20a%20trip%20with%20Travel%20By%20Petal!" class="btn btn-secondary" target="_blank" rel="noopener" data-wa-source="hero" data-wa-he="היי פטל! אשמח לשמוע על תכנון טיול 😊">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.359 0-4.542-.809-6.271-2.164l-.438-.348-2.845.953.953-2.845-.348-.438A9.948 9.948 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
                     Chat on WhatsApp
                 </a>
@@ -135,7 +143,7 @@
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,60 L0,60Z" fill="var(--white)"/></svg></div>
 
 <!-- About Section -->
-    <section class="about" id="about" aria-label="About">
+    <section class="about" id="about" aria-label="About" data-he-aria="אודות">
         <div class="container">
             <div class="about-grid">
                 <div class="about-content">
@@ -173,7 +181,7 @@
                 </div>
                 <div class="about-image">
                     <div class="about-img-wrapper">
-                        <svg viewBox="0 0 400 400" width="100%" height="100%">
+                        <svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Travel By Petal">
                             <defs>
                                 <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" style="stop-color:#5ba4c9;stop-opacity:0.15"/>
@@ -189,8 +197,8 @@
                             <path d="M60,280 Q120,210 200,240 Q280,270 330,140" fill="none" stroke="#c9a84c" stroke-width="3.5" stroke-dasharray="6,8" stroke-linecap="round" opacity="0.6"/>
                             <!-- Text -->
                             <text x="200" y="240" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="38" font-weight="700" fill="#5ba4c9">Travel by Petal</text>
-                            <text x="200" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#777">Ra'anana, Israel</text>
-                            <text x="200" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#5ba4c9">With you every step of the way</text>
+                            <text x="200" y="275" text-anchor="middle" font-family="Heebo, Inter, sans-serif" font-size="14" fill="#777" data-he="רעננה, ישראל">Ra'anana, Israel</text>
+                            <text x="200" y="305" text-anchor="middle" font-family="Heebo, Inter, sans-serif" font-size="13" fill="#5ba4c9" data-he="איתכם בכל צעד בדרך">With you every step of the way</text>
                         </svg>
                     </div>
                 </div>
@@ -202,7 +210,7 @@
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,20 C300,55 600,0 900,40 C1050,55 1150,20 1200,25 L1200,60 L0,60Z" fill="var(--bg-alt)"/></svg></div>
 
 <!-- Services Section -->
-    <section class="services" id="services" aria-label="My Services">
+    <section class="services" id="services" aria-label="My Services" data-he-aria="השירותים שלי">
         <div class="float-decor" aria-hidden="true" style="width:200px;height:200px;background:var(--primary);top:10%;right:-60px;animation-delay:0s"></div>
         <div class="float-decor" aria-hidden="true" style="width:120px;height:120px;background:var(--accent);bottom:15%;left:-40px;animation-delay:3s"></div>
         <div class="container">
@@ -242,7 +250,7 @@
 
     
     <!-- Trip Builder CTA -->
-    <section class="trip-builder-cta" id="trip-builder-cta" aria-label="Trip Builder">
+    <section class="trip-builder-cta" id="trip-builder-cta" aria-label="Trip Builder" data-he-aria="בניית טיול">
         <div class="container">
             <h2 class="section-title">Trip Builder</h2>
             <p class="section-subtitle">Build your own custom day-by-day trip with my interactive Trip Builder tool</p>
@@ -253,14 +261,14 @@
     </section>
 
 <!-- Trip Request Form Section -->
-    <section class="form-section" id="trip-form" aria-label="Trip Request Form">
+    <section class="form-section" id="trip-form" aria-label="Trip Request Form" data-he-aria="טופס בקשת טיול">
         <div class="container">
             <h2 class="section-title">Planning your trip starts here</h2>
             <p class="section-subtitle">Fill out this quick form and I'll get back to you with a personalized quote</p>
             <div class="form-wrapper">
-                <form id="tripForm" class="custom-form" dir="rtl" onsubmit="submitTripForm(event)">
+                <form id="tripForm" class="custom-form" dir="rtl" onsubmit="submitTripForm(event)" novalidate>
                     <!-- Step indicators -->
-                    <div class="form-steps-indicator">
+                    <div class="form-steps-indicator" aria-hidden="true">
                         <div class="step-dot active" data-step="1">1</div>
                         <div class="step-line"></div>
                         <div class="step-dot" data-step="2">2</div>
@@ -271,200 +279,203 @@
                     </div>
 
                     <!-- Step 1: Personal Details -->
-                    <div class="form-step active" data-form-step="1">
-                        <h3 class="form-step-title">פרטים אישיים</h3>
+                    <fieldset class="form-step active" data-form-step="1">
+                        <legend class="form-step-title" data-en="Personal details">פרטים אישיים</legend>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>שם מלא *</label>
-                                <input type="text" name="entry.1883151446" required placeholder="הכניסו שם מלא">
+                                <label for="tf_name" data-en="Full name *">שם מלא *</label>
+                                <input id="tf_name" type="text" name="entry.1883151446" required maxlength="200" autocomplete="name" placeholder="הכניסו שם מלא" data-en-placeholder="Your full name">
                             </div>
                             <div class="form-field">
-                                <label>מספר טלפון *</label>
-                                <input type="tel" name="entry.195224141" required placeholder="050-000-0000">
+                                <label for="tf_phone" data-en="Phone number *">מספר טלפון *</label>
+                                <input id="tf_phone" type="tel" name="entry.195224141" required maxlength="25" inputmode="tel" autocomplete="tel" pattern="\+?[0-9][0-9 \(\)\-]{7,20}" title="מספר טלפון תקין, למשל 050-1234567" data-en-title="A valid phone number, e.g. +972 50-123-4567" placeholder="050-000-0000" dir="ltr">
                             </div>
                         </div>
                         <div class="form-field">
-                            <label>אימייל *</label>
-                            <input type="email" name="emailAddress" required placeholder="your@email.com">
+                            <label for="tf_email" data-en="Email *">אימייל *</label>
+                            <input id="tf_email" type="email" name="emailAddress" required maxlength="320" autocomplete="email" placeholder="your@email.com" dir="ltr">
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>גילאים בזמן הנסיעה</label>
-                                <input type="text" name="entry.1984006419" placeholder="לדוגמה: 35, 33, 8, 5">
+                                <label for="tf_ages" data-en="Ages at the time of travel">גילאים בזמן הנסיעה</label>
+                                <input id="tf_ages" type="text" name="entry.1984006419" maxlength="300" placeholder="לדוגמה: 35, 33, 8, 5" data-en-placeholder="e.g. 35, 33, 8, 5">
                             </div>
                             <div class="form-field">
-                                <label>תוקף דרכון מעל 6 חודשים?</label>
-                                <select name="entry.1643179041">
-                                    <option value="כן">כן</option>
-                                    <option value="לא">לא</option>
-                                    <option value="לא בטוח/ה">לא בטוח/ה</option>
+                                <label for="tf_passport" data-en="Passport valid for 6+ months?">תוקף דרכון מעל 6 חודשים?</label>
+                                <select id="tf_passport" name="entry.1643179041">
+                                    <option value="כן" data-en="Yes">כן</option>
+                                    <option value="לא" data-en="No">לא</option>
+                                    <option value="לא בטוח/ה" data-en="Not sure">לא בטוח/ה</option>
                                 </select>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(2)">המשך &larr;</button>
-                    </div>
+                        <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(2)" data-en="Continue →">המשך &larr;</button>
+                    </fieldset>
 
                     <!-- Step 2: Trip Details -->
-                    <div class="form-step" data-form-step="2">
-                        <h3 class="form-step-title">פרטי הטיול</h3>
+                    <fieldset class="form-step" data-form-step="2">
+                        <legend class="form-step-title" data-en="Trip details">פרטי הטיול</legend>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>לאן אתם רוצים לטוס? *</label>
-                                <input type="text" name="entry.1749388622" required placeholder="יעד הנסיעה">
+                                <label for="tf_dest" data-en="Where would you like to go? *">לאן אתם רוצים לטוס? *</label>
+                                <input id="tf_dest" type="text" name="entry.1749388622" required maxlength="300" placeholder="יעד הנסיעה" data-en-placeholder="Destination">
                             </div>
                             <div class="form-field">
-                                <label>תאריכי נסיעה מבוקשים</label>
-                                <input type="text" name="entry.1056874049" placeholder="לדוגמה: 15-22 ביולי">
+                                <label for="tf_dates" data-en="Preferred travel dates">תאריכי נסיעה מבוקשים</label>
+                                <input id="tf_dates" type="text" name="entry.1056874049" maxlength="300" placeholder="לדוגמה: 15-22 ביולי" data-en-placeholder="e.g. July 15-22">
                             </div>
                         </div>
-                        <div class="form-field">
-                            <label>גמישות בתאריכים</label>
+                        <div class="form-field" role="radiogroup" aria-labelledby="tf_flex_label">
+                            <span class="form-label" id="tf_flex_label" data-en="Date flexibility">גמישות בתאריכים</span>
                             <div class="radio-group">
-                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="אין גמישות"><span>אין גמישות</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="גמישות של כמה ימים" checked><span>גמישות של כמה ימים</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="פתוח להצעות"><span>פתוח להצעות</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="אין גמישות"><span data-en="Fixed dates">אין גמישות</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="גמישות של כמה ימים" checked><span data-en="A few days either way">גמישות של כמה ימים</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1499261677" value="פתוח להצעות"><span data-en="Open to suggestions">פתוח להצעות</span></label>
                             </div>
                         </div>
-                        <div class="form-field">
-                            <label>שירות נדרש *</label>
+                        <div class="form-field" role="radiogroup" aria-labelledby="tf_service_label">
+                            <span class="form-label" id="tf_service_label" data-en="Service needed *">שירות נדרש *</span>
                             <div class="radio-group">
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה בלבד"><span>טיסה בלבד</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="מלון בלבד"><span>מלון בלבד</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה + מלון"><span>טיסה + מלון</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="תכנון מסלול"><span>תכנון מסלול</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה + מלון + תכנון" checked><span>טיסה + מלון + תכנון</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="אחר"><span>אחר</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה בלבד" required><span data-en="Flight only">טיסה בלבד</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="מלון בלבד"><span data-en="Hotel only">מלון בלבד</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה + מלון"><span data-en="Flight + hotel">טיסה + מלון</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="תכנון מסלול"><span data-en="Itinerary planning">תכנון מסלול</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="טיסה + מלון + תכנון" checked><span data-en="Flight + hotel + planning">טיסה + מלון + תכנון</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1169236923" value="אחר"><span data-en="Other">אחר</span></label>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>תקציב משוער</label>
-                                <input type="text" name="entry.617714780" placeholder="לדוגמה: 10,000 ש״ח לזוג">
+                                <label for="tf_budget" data-en="Estimated budget">תקציב משוער</label>
+                                <input id="tf_budget" type="text" name="entry.617714780" maxlength="300" placeholder="לדוגמה: 10,000 ש״ח לזוג" data-en-placeholder="e.g. 10,000 ILS for two">
                             </div>
                             <div class="form-field">
-                                <label>רמת ליווי</label>
-                                <select name="entry.953177635">
-                                    <option value="עזרה בהזמנות בלבד">עזרה בהזמנות בלבד</option>
-                                    <option value="תכנון מסלול מלא" selected>תכנון מסלול מלא</option>
+                                <label for="tf_support" data-en="Level of support">רמת ליווי</label>
+                                <select id="tf_support" name="entry.953177635">
+                                    <option value="עזרה בהזמנות בלבד" data-en="Help with bookings only">עזרה בהזמנות בלבד</option>
+                                    <option value="תכנון מסלול מלא" selected data-en="Full itinerary planning">תכנון מסלול מלא</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-nav-buttons">
-                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(1)">&rarr; חזרה</button>
-                            <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(3)">המשך &larr;</button>
+                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(1)" data-en="← Back">&rarr; חזרה</button>
+                            <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(3)" data-en="Continue →">המשך &larr;</button>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <!-- Step 3: Flight & Hotel Preferences -->
-                    <div class="form-step" data-form-step="3">
-                        <h3 class="form-step-title">העדפות טיסה ומלון</h3>
+                    <fieldset class="form-step" data-form-step="3">
+                        <legend class="form-step-title" data-en="Flight &amp; hotel preferences">העדפות טיסה ומלון</legend>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>העדפת טיסות</label>
-                                <select name="entry.1864061787">
-                                    <option value="ישירות בלבד">ישירות בלבד</option>
-                                    <option value="קונקשן קצר מקובל" selected>קונקשן קצר מקובל</option>
-                                    <option value="המחיר הכי טוב">המחיר הכי טוב</option>
+                                <label for="tf_flight" data-en="Flight preference">העדפת טיסות</label>
+                                <select id="tf_flight" name="entry.1864061787">
+                                    <option value="ישירות בלבד" data-en="Direct only">ישירות בלבד</option>
+                                    <option value="קונקשן קצר מקובל" selected data-en="A short connection is fine">קונקשן קצר מקובל</option>
+                                    <option value="המחיר הכי טוב" data-en="Best price">המחיר הכי טוב</option>
                                 </select>
                             </div>
                             <div class="form-field">
-                                <label>העדפת חברת תעופה</label>
-                                <input type="text" name="entry.741895817" placeholder="אין העדפה / אל-על וכו׳">
+                                <label for="tf_airline" data-en="Preferred airline">העדפת חברת תעופה</label>
+                                <input id="tf_airline" type="text" name="entry.741895817" maxlength="300" placeholder="אין העדפה / אל-על וכו׳" data-en-placeholder="No preference / El Al etc.">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>סוג מטען</label>
-                                <select name="entry.1085495667">
-                                    <option value="מזוודה 23 ק״ג">מזוודה 23 ק״ג</option>
-                                    <option value="עלייה למטוס 8-10 ק״ג">עלייה למטוס 8-10 ק״ג</option>
-                                    <option value="שניהם" selected>שניהם</option>
+                                <label for="tf_luggage" data-en="Luggage">סוג מטען</label>
+                                <select id="tf_luggage" name="entry.1085495667">
+                                    <option value="מזוודה 23 ק״ג" data-en="23 kg suitcase">מזוודה 23 ק״ג</option>
+                                    <option value="עלייה למטוס 8-10 ק״ג" data-en="Carry-on 8-10 kg">עלייה למטוס 8-10 ק״ג</option>
+                                    <option value="שניהם" selected data-en="Both">שניהם</option>
                                 </select>
                             </div>
                             <div class="form-field">
-                                <label>תנאי ביטול גמישים</label>
-                                <select name="entry.776037380">
-                                    <option value="חשוב מאוד">חשוב מאוד</option>
-                                    <option value="עדיף" selected>עדיף</option>
-                                    <option value="מחיר בעדיפות">מחיר בעדיפות</option>
-                                    <option value="לא צריך">לא צריך</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-field">
-                                <label>רמת מלון</label>
-                                <select name="entry.11084784">
-                                    <option value="הטוב ביותר בתקציב" selected>הטוב ביותר בתקציב</option>
-                                    <option value="4-5 כוכבים">4-5 כוכבים</option>
-                                    <option value="3 כוכבים">3 כוכבים</option>
-                                    <option value="דירה/צימר">דירה/צימר</option>
-                                </select>
-                            </div>
-                            <div class="form-field">
-                                <label>סוג מיטות</label>
-                                <select name="entry.935151483">
-                                    <option value="ללא העדפה" selected>ללא העדפה</option>
-                                    <option value="מיטה זוגית">מיטה זוגית</option>
-                                    <option value="מיטות נפרדות">מיטות נפרדות</option>
+                                <label for="tf_cancel" data-en="Flexible cancellation terms">תנאי ביטול גמישים</label>
+                                <select id="tf_cancel" name="entry.776037380">
+                                    <option value="חשוב מאוד" data-en="Very important">חשוב מאוד</option>
+                                    <option value="עדיף" selected data-en="Preferred">עדיף</option>
+                                    <option value="מחיר בעדיפות" data-en="Price comes first">מחיר בעדיפות</option>
+                                    <option value="לא צריך" data-en="Not needed">לא צריך</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label>ארוחות במלון</label>
-                                <select name="entry.611868580">
-                                    <option value="הכל כלול">הכל כלול</option>
-                                    <option value="פנסיון מלא">פנסיון מלא</option>
-                                    <option value="חצי פנסיון" selected>חצי פנסיון</option>
-                                    <option value="ארוחת בוקר בלבד">ארוחת בוקר בלבד</option>
-                                    <option value="לינה בלבד">לינה בלבד</option>
-                                    <option value="תלוי תקציב">תלוי תקציב</option>
+                                <label for="tf_hotel" data-en="Hotel level">רמת מלון</label>
+                                <select id="tf_hotel" name="entry.11084784">
+                                    <option value="הטוב ביותר בתקציב" selected data-en="Best within budget">הטוב ביותר בתקציב</option>
+                                    <option value="4-5 כוכבים" data-en="4-5 stars">4-5 כוכבים</option>
+                                    <option value="3 כוכבים" data-en="3 stars">3 כוכבים</option>
+                                    <option value="דירה/צימר" data-en="Apartment / B&amp;B">דירה/צימר</option>
                                 </select>
                             </div>
                             <div class="form-field">
-                                <label>ביטול חינם במלון?</label>
-                                <select name="entry.1421429188">
-                                    <option value="כן" selected>כן</option>
-                                    <option value="לא">לא</option>
-                                    <option value="רק אם לא יקר">רק אם לא יקר</option>
+                                <label for="tf_beds" data-en="Bed type">סוג מיטות</label>
+                                <select id="tf_beds" name="entry.935151483">
+                                    <option value="ללא העדפה" selected data-en="No preference">ללא העדפה</option>
+                                    <option value="מיטה זוגית" data-en="Double bed">מיטה זוגית</option>
+                                    <option value="מיטות נפרדות" data-en="Separate beds">מיטות נפרדות</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="tf_meals" data-en="Hotel meals">ארוחות במלון</label>
+                                <select id="tf_meals" name="entry.611868580">
+                                    <option value="הכל כלול" data-en="All inclusive">הכל כלול</option>
+                                    <option value="פנסיון מלא" data-en="Full board">פנסיון מלא</option>
+                                    <option value="חצי פנסיון" selected data-en="Half board">חצי פנסיון</option>
+                                    <option value="ארוחת בוקר בלבד" data-en="Breakfast only">ארוחת בוקר בלבד</option>
+                                    <option value="לינה בלבד" data-en="Room only">לינה בלבד</option>
+                                    <option value="תלוי תקציב" data-en="Depends on budget">תלוי תקציב</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="tf_hcancel" data-en="Free hotel cancellation?">ביטול חינם במלון?</label>
+                                <select id="tf_hcancel" name="entry.1421429188">
+                                    <option value="כן" selected data-en="Yes">כן</option>
+                                    <option value="לא" data-en="No">לא</option>
+                                    <option value="רק אם לא יקר" data-en="Only if not expensive">רק אם לא יקר</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-nav-buttons">
-                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(2)">&rarr; חזרה</button>
-                            <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(4)">המשך &larr;</button>
+                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(2)" data-en="← Back">&rarr; חזרה</button>
+                            <button type="button" class="btn btn-primary form-next" onclick="nextFormStep(4)" data-en="Continue →">המשך &larr;</button>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <!-- Step 4: Special Preferences & Submit -->
-                    <div class="form-step" data-form-step="4">
-                        <h3 class="form-step-title">העדפות מיוחדות ושליחה</h3>
-                        <div class="form-field">
-                            <label>שבת / כשרות</label>
+                    <fieldset class="form-step" data-form-step="4">
+                        <legend class="form-step-title" data-en="Special requests &amp; send">העדפות מיוחדות ושליחה</legend>
+                        <div class="form-field" role="radiogroup" aria-labelledby="tf_kosher_label">
+                            <span class="form-label" id="tf_kosher_label" data-en="Shabbat / kosher">שבת / כשרות</span>
                             <div class="radio-group">
-                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="כשר בלבד"><span>כשר בלבד</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="לא לטוס בשבת"><span>לא לטוס בשבת</span></label>
-                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="מעדיפים אבל לא חובה" checked><span>מעדיפים אבל לא חובה</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="כשר בלבד"><span data-en="Kosher only">כשר בלבד</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="לא לטוס בשבת"><span data-en="No flights on Shabbat">לא לטוס בשבת</span></label>
+                                <label class="radio-option"><input type="radio" name="entry.1036689062" value="מעדיפים אבל לא חובה" checked><span data-en="Preferred but not a must">מעדיפים אבל לא חובה</span></label>
                             </div>
                         </div>
                         <div class="form-field">
-                            <label>משהו נוסף שחשוב לך לציין?</label>
-                            <textarea name="entry.180413487" rows="4" placeholder="בקשות מיוחדות, העדפות, הערות..."></textarea>
+                            <label for="tf_notes" data-en="Anything else you'd like me to know?">משהו נוסף שחשוב לך לציין?</label>
+                            <textarea id="tf_notes" name="entry.180413487" rows="4" maxlength="5000" placeholder="בקשות מיוחדות, העדפות, הערות..." data-en-placeholder="Special requests, preferences, notes..."></textarea>
                         </div>
+                        <p class="form-privacy-note"><span data-en="Your details are used only to handle your request.">הפרטים משמשים רק לטיפול בבקשה שלכם.</span> <a href="privacy.html" data-en="Privacy policy">מדיניות פרטיות</a></p>
                         <div class="form-nav-buttons">
-                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(3)">&rarr; חזרה</button>
-                            <button type="submit" class="btn btn-primary form-submit">שלחו בקשה</button>
+                            <button type="button" class="btn btn-outline form-prev" onclick="nextFormStep(3)" data-en="← Back">&rarr; חזרה</button>
+                            <button type="submit" class="btn btn-primary form-submit" data-en="Send request">שלחו בקשה</button>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <!-- Success message -->
-                    <div class="form-success" id="formSuccess" style="display:none">
-                        <div class="success-icon">&#10003;</div>
-                        <h3>הבקשה התקבלה — שליחה אחרונה לוואטסאפ</h3>
-                        <p style="margin-bottom:14px">לחצו על הכפתור למטה כדי לשלוח לי את כל הפרטים בוואטסאפ. ההודעה כבר מוכנה — רק ללחוץ "שלח".</p>
-                        <a href="https://wa.me/972545581269?text=היי!%20שלחתי%20טופס%20בקשה%20באתר" class="btn btn-primary" target="_blank" rel="noopener" style="font-size:1.1rem;padding:16px 32px">📱 שלח את הפרטים בוואטסאפ</a>
-                        <p style="margin-top:12px;font-size:0.88rem;color:var(--text-light)">תודה רבה! אחזור אליכם בהקדם עם הצעת מחיר מותאמת אישית.</p>
+                    <div class="form-success" id="formSuccess" style="display:none" role="status">
+                        <div class="success-icon" aria-hidden="true">&#10003;</div>
+                        <h3 data-en="Request received — one last step on WhatsApp">הבקשה התקבלה — שליחה אחרונה לוואטסאפ</h3>
+                        <p style="margin-bottom:14px" data-en="Tap the button below to send me all the details on WhatsApp. The message is ready — just press Send.">לחצו על הכפתור למטה כדי לשלוח לי את כל הפרטים בוואטסאפ. ההודעה כבר מוכנה — רק ללחוץ "שלח".</p>
+                        <a href="https://wa.me/972545581269?text=היי!%20שלחתי%20טופס%20בקשה%20באתר" class="btn btn-primary" target="_blank" rel="noopener" data-wa-source="form_success" style="font-size:1.1rem;padding:16px 32px" data-en="📱 Send the details on WhatsApp">📱 שלח את הפרטים בוואטסאפ</a>
+                        <p style="margin-top:12px;font-size:0.88rem;color:var(--text-light)" data-en="Thank you! I'll get back to you soon with a personalized quote.">תודה רבה! אחזור אליכם בהקדם עם הצעת מחיר מותאמת אישית.</p>
+                        <p class="form-success-account" id="formSuccessAccount"></p>
+                        <button type="button" class="btn btn-outline" onclick="resetTripForm()" style="margin-top:10px" data-en="Send another request">שליחת בקשה נוספת</button>
                     </div>
                 </form>
             </div>
@@ -475,12 +486,12 @@
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 C200,55 500,5 750,35 C950,55 1100,15 1200,30 L1200,60 L0,60Z" fill="var(--white)"/></svg></div>
 
 <!-- Testimonials - Real Google Reviews -->
-    <section class="testimonials" id="testimonials" aria-label="Customer Reviews">
+    <section class="testimonials" id="testimonials" aria-label="Customer Reviews" data-he-aria="ביקורות לקוחות">
         <div class="container">
             <h2 class="section-title">Google Reviews</h2>
-            <p class="section-subtitle" style="direction:rtl">5.0 ★★★★★ &mdash; ביקורות אמיתיות מגוגל</p>
-            <div class="testimonial-slider" id="testimonialSlider">
-                <div class="testimonial-track" id="testimonialTrack">
+            <p class="section-subtitle" data-en="5.0 ★★★★★ &mdash; real Google reviews">5.0 ★★★★★ &mdash; ביקורות אמיתיות מגוגל</p>
+            <div class="testimonial-slider" id="testimonialSlider" tabindex="0" aria-label="Google reviews" data-he-aria="ביקורות גוגל — אפשר לדפדף עם החצים">
+                <div class="testimonial-track" id="testimonialTrack" aria-live="off">
                     <div class="testimonial-card" style="direction:rtl; text-align:right">
                         <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
                         <p>"אני אישית סגרתי אצל פטל המקסימה לפחות כבר 10 טיולים ואני חייב לציין שכל טיול היה יותר טוב מהשני. היא מקצועית מאוד, מדריכה ברמה הכי טובה שיש, זמינה ונותנת את המקסימום כדי שתהנו. ממליץ בחום ללא ספק כי הסוכנת נסיעות הכי טובה שיש, יורדת לפרטים קטנים, מקצועית ברמות!!!"</p>
@@ -571,8 +582,8 @@
                     </div>
                 </div>
                 <div class="testimonial-nav">
-                    <button class="testimonial-btn" onclick="slideTestimonial(-1)" aria-label="Previous">&#10094;</button>
-                    <button class="testimonial-btn" onclick="slideTestimonial(1)" aria-label="Next">&#10095;</button>
+                    <button type="button" class="testimonial-btn" onclick="slideTestimonial(-1)" aria-label="Previous review" data-he-aria="הביקורת הקודמת">&#10094;</button>
+                    <button type="button" class="testimonial-btn" onclick="slideTestimonial(1)" aria-label="Next review" data-he-aria="הביקורת הבאה">&#10095;</button>
                 </div>
             </div>
         </div>
@@ -582,14 +593,14 @@
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,20 C300,55 600,0 900,40 C1050,55 1150,20 1200,25 L1200,60 L0,60Z" fill="var(--bg-alt)"/></svg></div>
 
 <!-- Popular Destinations -->
-    <section class="destinations" id="destinations" aria-label="Popular Destinations">
+    <section class="destinations" id="destinations" aria-label="Popular Destinations" data-he-aria="יעדים פופולריים">
         <div class="float-decor" aria-hidden="true" style="width:160px;height:160px;background:var(--accent);top:5%;left:-50px;animation-delay:1s"></div>
         <div class="float-decor" aria-hidden="true" style="width:100px;height:100px;background:var(--primary);bottom:10%;right:-30px;animation-delay:4s"></div>
         <div class="container">
             <h2 class="section-title">Popular Destinations</h2>
             <p class="section-subtitle">Click to flip and discover more about each destination</p>
             <div class="destinations-grid" id="destinationsGrid">
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="dubai" aria-label="Dubai, UAE">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #4facfe33, #00f2fe33), url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -612,7 +623,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="india" aria-label="India">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #f5af1933, #f1293333), url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -635,7 +646,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="athens" aria-label="Athens, Greece">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #667eea33, #764ba233), url('https://images.unsplash.com/photo-1555993539-1732b0258235?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -658,7 +669,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="rome" aria-label="Rome, Italy">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #ffecd233, #fcb69f33), url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -681,7 +692,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="barcelona" aria-label="Barcelona, Spain">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #f093fb33, #f5576c33), url('https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -704,7 +715,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="london" aria-label="London, UK">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #a18cd133, #6190e833), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -727,7 +738,7 @@
                     </div>
                 </div>
 
-                <div class="dest-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+                <div class="dest-card" role="group" tabindex="0" data-slug="vietnam" aria-label="Vietnam">
                     <div class="dest-card-inner">
                         <div class="dest-card-front" style="background: linear-gradient(135deg, #11998e33, #38ef7d33), url('https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80') center/cover">
                             <div class="dest-info">
@@ -757,7 +768,7 @@
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,40 C150,10 350,55 600,25 C850,0 1050,50 1200,20 L1200,60 L0,60Z" fill="var(--white)"/></svg></div>
 
 <!-- Contact Section -->
-    <section class="contact" id="contact" aria-label="Contact Information">
+    <section class="contact" id="contact" aria-label="Contact Information" data-he-aria="פרטי התקשרות">
         <div class="container">
             <h2 class="section-title">Let's Talk</h2>
             <p class="section-subtitle">Reach out on WhatsApp — I usually reply within minutes!</p>
@@ -778,7 +789,7 @@
                         </div>
                         <div>
                             <h4>WhatsApp</h4>
-                            <p><a href="https://wa.me/972545581269" target="_blank" rel="noopener">054-558-1269</a></p>
+                            <p><a href="https://wa.me/972545581269" target="_blank" rel="noopener" dir="ltr" data-wa-source="contact_number">054-558-1269</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -793,7 +804,7 @@
                 </div>
                 <div class="contact-cta">
                     <div class="whatsapp-big-btn">
-                        <a href="https://wa.me/972545581269?text=Hi!%20I'd%20like%20to%20plan%20a%20trip%20with%20Travel%20By%20Petal!" class="btn-whatsapp-large" target="_blank" rel="noopener">
+                        <a href="https://wa.me/972545581269?text=Hi!%20I'd%20like%20to%20plan%20a%20trip%20with%20Travel%20By%20Petal!" class="btn-whatsapp-large" target="_blank" rel="noopener" data-wa-source="contact" data-wa-he="היי פטל! אשמח לתכנן איתך טיול 😊">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.359 0-4.542-.809-6.271-2.164l-.438-.348-2.845.953.953-2.845-.348-.438A9.948 9.948 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
                             <span>Start Planning on WhatsApp</span>
                         </a>
@@ -806,7 +817,7 @@
 
 
     <!-- Self-Service Tools -->
-    <section class="affiliate-section" id="affiliate-tools" aria-label="Self-Service Tools">
+    <section class="affiliate-section" id="affiliate-tools" aria-label="Self-Service Tools" data-he-aria="כלים לשירות עצמי">
         <div class="container">
             <div class="affiliate-tools">
                 <h2 class="section-title">Self-Service Tools</h2>
@@ -833,7 +844,7 @@
     </section>
 
 <!-- Dream Trip Quiz -->
-    <section class="quiz-section" id="quiz" aria-label="Dream Trip Quiz">
+    <section class="quiz-section" id="quiz" aria-label="Dream Trip Quiz" data-he-aria="שאלון טיול החלומות">
         <div class="container">
             <h2 class="section-title">Find Your Dream Trip</h2>
             <p class="section-subtitle">Answer 4 quick questions and I'll match you with your perfect destination</p>
@@ -844,19 +855,19 @@
                 <div class="quiz-step active" data-step="1">
                     <h3>What's your travel vibe?</h3>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-value="relax" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="relax" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🏖️</span>
                             <span>Relax & Unwind</span>
                         </button>
-                        <button class="quiz-option" data-value="adventure" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="adventure" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🏔️</span>
                             <span>Adventure & Thrills</span>
                         </button>
-                        <button class="quiz-option" data-value="culture" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="culture" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🏛️</span>
                             <span>Culture & History</span>
                         </button>
-                        <button class="quiz-option" data-value="romance" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="romance" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">💕</span>
                             <span>Romance & Luxury</span>
                         </button>
@@ -865,19 +876,19 @@
                 <div class="quiz-step" data-step="2">
                     <h3>What's your ideal climate?</h3>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-value="tropical" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="tropical" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">☀️</span>
                             <span>Hot & Tropical</span>
                         </button>
-                        <button class="quiz-option" data-value="mild" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="mild" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🌤️</span>
                             <span>Warm & Mild</span>
                         </button>
-                        <button class="quiz-option" data-value="cool" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="cool" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🍂</span>
                             <span>Cool & Breezy</span>
                         </button>
-                        <button class="quiz-option" data-value="cold" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="cold" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">❄️</span>
                             <span>Cold & Snowy</span>
                         </button>
@@ -886,19 +897,19 @@
                 <div class="quiz-step" data-step="3">
                     <h3>Who are you traveling with?</h3>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-value="solo" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="solo" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">🧳</span>
                             <span>Solo Explorer</span>
                         </button>
-                        <button class="quiz-option" data-value="couple" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="couple" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">💑</span>
                             <span>With My Partner</span>
                         </button>
-                        <button class="quiz-option" data-value="family" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="family" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">👨‍👩‍👧‍👦</span>
                             <span>Family Trip</span>
                         </button>
-                        <button class="quiz-option" data-value="friends" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="friends" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">👯</span>
                             <span>With Friends</span>
                         </button>
@@ -907,30 +918,31 @@
                 <div class="quiz-step" data-step="4">
                     <h3>What's your budget per person?</h3>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-value="budget" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="budget" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">💰</span>
                             <span>Under $1,000</span>
                         </button>
-                        <button class="quiz-option" data-value="mid" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="mid" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">💰💰</span>
                             <span>$1,000 - $2,000</span>
                         </button>
-                        <button class="quiz-option" data-value="premium" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="premium" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">💰💰💰</span>
                             <span>$2,000 - $4,000</span>
                         </button>
-                        <button class="quiz-option" data-value="luxury" onclick="selectQuizOption(this)">
+                        <button type="button" class="quiz-option" aria-pressed="false" data-value="luxury" onclick="selectQuizOption(this)">
                             <span class="quiz-emoji">👑</span>
                             <span>$4,000+ (Luxury)</span>
                         </button>
                     </div>
                 </div>
-                <div class="quiz-result" id="quizResult" style="display:none">
+                <div class="quiz-result" id="quizResult" style="display:none" aria-live="polite">
                     <div class="result-card">
                         <h3>Your Perfect Match</h3>
                         <div id="resultContent"></div>
-                        <a id="resultWhatsApp" href="#" class="btn btn-primary" target="_blank" rel="noopener">Book This Trip on WhatsApp</a>
-                        <button class="btn btn-outline" onclick="resetQuiz()">Retake Quiz</button>
+                        <a id="resultWhatsApp" href="#" class="btn btn-primary" target="_blank" rel="noopener" data-wa-source="quiz">Book This Trip on WhatsApp</a>
+                        <a id="resultQuote" href="#trip-form" class="btn btn-outline" data-dest="" data-he="קבלו הצעת מחיר ליעד הזה">Get a quote for this trip</a>
+                        <button type="button" class="btn btn-outline" onclick="resetQuiz()">Retake Quiz</button>
                     </div>
                 </div>
             </div>
@@ -939,14 +951,14 @@
 
     
 <!-- Budget Calculator -->
-    <section class="calculator-section" id="calculator" aria-label="Budget Planner">
+    <section class="calculator-section" id="calculator" aria-label="Budget Planner" data-he-aria="מחשבון תקציב">
         <div class="container">
             <h2 class="section-title">Trip Budget Planner</h2>
             <p class="section-subtitle">Slide the controls to estimate your dream trip cost</p>
             <div class="calc-container">
                 <div class="calc-inputs">
                     <div class="calc-group">
-                        <label>Destination Region</label>
+                        <label for="calcRegion">Destination Region</label>
                         <select id="calcRegion" onchange="calculateBudget()">
                             <option value="europe">Europe</option>
                             <option value="asia">Asia</option>
@@ -957,15 +969,15 @@
                         </select>
                     </div>
                     <div class="calc-group">
-                        <label>Number of Travelers: <span id="travelersValue">2</span></label>
+                        <label for="calcTravelers">Number of Travelers: <span id="travelersValue">2</span></label>
                         <input type="range" id="calcTravelers" min="1" max="8" value="2" oninput="calculateBudget()">
                     </div>
                     <div class="calc-group">
-                        <label>Trip Duration: <span id="daysValue">7</span> days</label>
+                        <label for="calcDays">Trip Duration: <span id="daysValue">7</span> days</label>
                         <input type="range" id="calcDays" min="3" max="21" value="7" oninput="calculateBudget()">
                     </div>
                     <div class="calc-group">
-                        <label>Hotel Level</label>
+                        <label for="calcHotel">Hotel Level</label>
                         <select id="calcHotel" onchange="calculateBudget()">
                             <option value="budget">Budget (2-3 star)</option>
                             <option value="mid" selected>Mid-Range (3-4 star)</option>
@@ -974,7 +986,7 @@
                         </select>
                     </div>
                     <div class="calc-group">
-                        <label>Activities Level</label>
+                        <label for="calcActivities">Activities Level</label>
                         <select id="calcActivities" onchange="calculateBudget()">
                             <option value="light">Light (mostly self-guided)</option>
                             <option value="moderate" selected>Moderate (some tours)</option>
@@ -987,6 +999,7 @@
                         <span class="calc-label">Estimated Total</span>
                         <span class="calc-amount" id="calcTotal">$4,200</span>
                         <span class="calc-per-person">(<span id="calcPerPerson">$2,100</span> per person)</span>
+                        <span class="calc-disclaimer" data-he="הערכה כללית בלבד — המחיר הסופי תלוי בתאריכים ובזמינות">A rough estimate — final prices depend on dates and availability</span>
                     </div>
                     <div class="calc-breakdown">
                         <div class="breakdown-item">
@@ -1006,7 +1019,7 @@
                             <span id="breakFood">$760</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/972545581269?text=Hi!%20I%20used%20the%20budget%20planner%20and%20I'm%20interested%20in%20a%20trip.%20Can%20you%20help?" class="btn btn-primary calc-cta" target="_blank" rel="noopener">Get an Exact Quote on WhatsApp</a>
+                    <a href="https://wa.me/972545581269?text=Hi!%20I%20used%20the%20budget%20planner%20and%20I'm%20interested%20in%20a%20trip.%20Can%20you%20help?" class="btn btn-primary calc-cta" target="_blank" rel="noopener" data-wa-source="calculator">Get an Exact Quote on WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -1014,7 +1027,7 @@
 
     
 <!-- Travel Tools Section -->
-    <section class="tools-section" id="tools" aria-label="Travel Tools">
+    <section class="tools-section" id="tools" aria-label="Travel Tools" data-he-aria="כלי עזר לטיול">
         <div class="container">
             <h2 class="section-title">Travel Tools</h2>
             <p class="section-subtitle">Smart tools to help you prepare for your trip</p>
@@ -1025,7 +1038,8 @@
                     <div class="tool-icon">🌤️</div>
                     <h3>Weather Check</h3>
                     <div class="weather-widget">
-                        <select id="weatherCity" onchange="getWeather()">
+                        <div class="weather-selects">
+                        <select id="weatherCity" onchange="getWeather()" aria-label="Destination" data-he-aria="יעד">
                             <option value="">Select destination...</option>
                             <option value="Dubai">Dubai</option>
                             <option value="Delhi">India (Delhi)</option>
@@ -1038,7 +1052,9 @@
                             <option value="Bangkok">Bangkok</option>
                             <option value="New York">New York</option>
                         </select>
-                        <div id="weatherResult" class="weather-result"></div>
+                        <select id="weatherMonth" onchange="getWeather()" aria-label="Month" data-he-aria="חודש"></select>
+                        </div>
+                        <div id="weatherResult" class="weather-result" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -1048,12 +1064,12 @@
                     <h3>Currency Converter</h3>
                     <div class="currency-widget">
                         <div class="currency-row">
-                            <input type="number" id="currencyAmount" value="1000" placeholder="Amount" oninput="convertCurrency()">
+                            <input type="number" id="currencyAmount" value="1000" min="0" max="100000000" step="any" inputmode="decimal" placeholder="Amount" data-he-placeholder="סכום" aria-label="Amount in shekels" data-he-aria="סכום בשקלים" oninput="convertCurrency()">
                             <span class="currency-label">ILS ₪</span>
                         </div>
                         <div class="currency-arrow">↓</div>
                         <div class="currency-row">
-                            <select id="currencyTo" onchange="convertCurrency()">
+                            <select id="currencyTo" onchange="convertCurrency()" aria-label="Target currency" data-he-aria="מטבע יעד">
                                 <option value="USD">USD $</option>
                                 <option value="EUR">EUR €</option>
                                 <option value="GBP">GBP £</option>
@@ -1063,9 +1079,10 @@
                                 <option value="JPY">JPY ¥</option>
                                 <option value="VND">VND ₫</option>
                             </select>
-                            <span class="currency-result" id="currencyResult">≈ 275 $</span>
+                            <span class="currency-result" id="currencyResult" aria-live="polite">≈ 275 $</span>
                         </div>
-                        <p class="currency-note">Approximate rates, updated periodically</p>
+                        <p class="currency-note">Approximate rates</p>
+                        <a class="fx-attribution" href="https://www.exchangerate-api.com" target="_blank" rel="noopener" data-he="שערים: ExchangeRate-API">Rates by ExchangeRate-API</a>
                     </div>
                 </div>
 
@@ -1075,20 +1092,20 @@
                     <h3>Packing Checklist</h3>
                     <div class="packing-widget">
                         <div class="packing-selects">
-                            <select id="packDest">
+                            <select id="packDest" aria-label="Trip type" data-he-aria="סוג הטיול">
                                 <option value="beach">Beach / Tropical</option>
                                 <option value="city">City Break</option>
                                 <option value="cold">Cold / Winter</option>
                                 <option value="adventure">Adventure / Hiking</option>
                             </select>
-                            <select id="packDuration">
+                            <select id="packDuration" aria-label="Trip length" data-he-aria="אורך הטיול">
                                 <option value="short">3-5 days</option>
                                 <option value="week">6-10 days</option>
                                 <option value="long">11+ days</option>
                             </select>
                         </div>
-                        <button class="btn btn-small" onclick="generatePackingList()">Generate List</button>
-                        <div id="packingResult" class="packing-result"></div>
+                        <button type="button" class="btn btn-small" onclick="generatePackingList()">Generate List</button>
+                        <div id="packingResult" class="packing-result" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -1109,35 +1126,35 @@
 
     
 <!-- Instagram Feed -->
-    <section class="instagram-section" id="instagram" aria-label="Instagram Feed">
+    <section class="instagram-section" id="instagram" aria-label="Instagram Feed" data-he-aria="פיד אינסטגרם">
         <div class="container">
             <h2 class="section-title">Follow My Adventures</h2>
             <p class="section-subtitle">@Travel.by.petal on Instagram</p>
             <div class="instagram-grid" id="instaGrid">
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=75') center/cover">
-                    <span class="insta-card-text">Dubai 🏙️</span>
+                    <span class="insta-card-text" data-he="דובאי 🏙️">Dubai 🏙️</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=75') center/cover">
-                    <span class="insta-card-text">India 🕌</span>
+                    <span class="insta-card-text" data-he="הודו 🕌">India 🕌</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1555993539-1732b0258235?w=400&q=75') center/cover">
-                    <span class="insta-card-text">Athens 🏛️</span>
+                    <span class="insta-card-text" data-he="אתונה 🏛️">Athens 🏛️</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=75') center/cover">
-                    <span class="insta-card-text">Rome 🏟️</span>
+                    <span class="insta-card-text" data-he="רומא 🏟️">Rome 🏟️</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1583422409516-2895a77efded?w=400&q=75') center/cover">
-                    <span class="insta-card-text">Barcelona 🎭</span>
+                    <span class="insta-card-text" data-he="ברצלונה 🎭">Barcelona 🎭</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=75') center/cover">
-                    <span class="insta-card-text">London 🇬🇧</span>
+                    <span class="insta-card-text" data-he="לונדון 🇬🇧">London 🇬🇧</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.4)),url('https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=75') center/cover">
-                    <span class="insta-card-text">Vietnam 🌴</span>
+                    <span class="insta-card-text" data-he="וייטנאם 🌴">Vietnam 🌴</span>
                 </a>
                 <a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener" class="insta-card insta-follow-card">
                     <svg width="36" height="36" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                    <span class="insta-card-text">Follow Us</span>
+                    <span class="insta-card-text" data-he="עקבו אחריי">Follow Us</span>
                 </a>
             </div>
             <div style="text-align:center;margin-top:24px">
@@ -1160,70 +1177,77 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="trip-builder.html">Trip Builder</a></li>
-                        <li><a href="#trip-form">Find My Trip</a></li>
-                        <li><a href="#testimonials">Reviews</a></li>
-                        <li><a href="#destinations">Popular Destinations</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="#affiliate-tools">Self-Service Tools</a></li>
+                        <li><a href="#about" data-he="אודות">About</a></li>
+                        <li><a href="trip-builder.html" data-he="בנה טיול">Trip Builder</a></li>
+                        <li><a href="#trip-form" data-he="בקשת הצעת מחיר">Find My Trip</a></li>
+                        <li><a href="#testimonials" data-he="ביקורות">Reviews</a></li>
+                        <li><a href="#destinations" data-he="יעדים פופולריים">Popular Destinations</a></li>
+                        <li><a href="#contact" data-he="צרו קשר">Contact</a></li>
+                        <li><a href="#affiliate-tools" data-he="כלים לשירות עצמי">Self-Service Tools</a></li>
+                        <li><a href="dashboard.html" data-he="האזור האישי">My Account</a></li>
+                        <li id="footerBlogItem" hidden><a href="blog.html" data-he="הבלוג">Blog</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
                     <h4>Popular Trips</h4>
                     <ul>
-                        <li><a href="#destinations">Dubai, UAE</a></li>
-                        <li><a href="#destinations">India</a></li>
-                        <li><a href="#destinations">Athens, Greece</a></li>
-                        <li><a href="#destinations">Rome, Italy</a></li>
-                        <li><a href="#destinations">Barcelona, Spain</a></li>
-                        <li><a href="#destinations">London, UK</a></li>
-                        <li><a href="#destinations">Vietnam</a></li>
+                        <li><a href="#destinations" data-he="דובאי">Dubai, UAE</a></li>
+                        <li><a href="#destinations" data-he="הודו">India</a></li>
+                        <li><a href="#destinations" data-he="אתונה, יוון">Athens, Greece</a></li>
+                        <li><a href="#destinations" data-he="רומא, איטליה">Rome, Italy</a></li>
+                        <li><a href="#destinations" data-he="ברצלונה, ספרד">Barcelona, Spain</a></li>
+                        <li><a href="#destinations" data-he="לונדון">London, UK</a></li>
+                        <li><a href="#destinations" data-he="וייטנאם">Vietnam</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
                     <h4>Contact</h4>
-                    <p>Ra'anana, Israel</p>
-                    <p><a href="https://wa.me/972545581269" target="_blank" rel="noopener">WhatsApp: 054-558-1269</a></p>
+                    <p data-he="רעננה, ישראל">Ra'anana, Israel</p>
+                    <p><a href="https://wa.me/972545581269" target="_blank" rel="noopener" data-wa-source="footer"><span data-he="וואטסאפ:">WhatsApp:</span> <span dir="ltr">054-558-1269</span></a></p>
                     <p><a href="https://www.instagram.com/Travel.by.petal" target="_blank" rel="noopener">Instagram: @Travel.by.petal</a></p>
                     <p><a href="https://linktr.ee/travel.by.petal" target="_blank" rel="noopener">Linktree</a></p>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Travel By Petal. All rights reserved.</p>
+                <nav class="footer-legal" aria-label="Legal" data-he-aria="מידע משפטי">
+                    <a href="privacy.html" data-he="מדיניות פרטיות">Privacy Policy</a>
+                    <a href="accessibility.html" data-he="הצהרת נגישות">Accessibility Statement</a>
+                </nav>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/972545581269?text=Hi!%20I'm%20interested%20in%20booking%20a%20trip!" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+    <a href="https://wa.me/972545581269?text=Hi!%20I'm%20interested%20in%20booking%20a%20trip!" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp" data-he-aria="שיחה בוואטסאפ" data-wa-source="floating" data-wa-he="היי פטל! אשמח לעזרה בתכנון טיול 😊">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.359 0-4.542-.809-6.271-2.164l-.438-.348-2.845.953.953-2.845-.348-.438A9.948 9.948 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
     </a>
 
     <!-- Accessibility & Dark Mode -->
     <div class="a11y-toolbar" id="a11yToolbar">
-        <button class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" onclick="document.getElementById('a11yPanel').classList.toggle('open')">
+        <button type="button" class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" data-he-aria="אפשרויות נגישות">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="4" r="2"/><path d="M12 6c-1.29 0-2.4.22-3.36.62L12 22l3.36-15.38C14.4 6.22 13.29 6 12 6z"/><path d="M5 8.5l2 3.5M19 8.5l-2 3.5" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         </button>
-        <div class="a11y-panel" id="a11yPanel">
+        <div class="a11y-panel" id="a11yPanel" role="group" aria-label="נגישות / Accessibility">
             <h4>נגישות / Accessibility</h4>
-            <button onclick="changeFontSize(1)" class="a11y-btn">A+ הגדל טקסט</button>
-            <button onclick="changeFontSize(-1)" class="a11y-btn">A- הקטן טקסט</button>
-            <button onclick="changeFontSize(0)" class="a11y-btn">A איפוס גודל</button>
-            <button onclick="toggleHighContrast()" class="a11y-btn">ניגודיות גבוהה</button>
-            <button onclick="toggleHighlightLinks()" class="a11y-btn">הדגש קישורים</button>
-            <button onclick="toggleDarkMode()" class="a11y-btn dark-mode-btn">🌙 מצב כהה / Dark Mode</button>
+            <button type="button" onclick="changeFontSize(1)" class="a11y-btn">A+ הגדל טקסט</button>
+            <button type="button" onclick="changeFontSize(-1)" class="a11y-btn">A- הקטן טקסט</button>
+            <button type="button" onclick="changeFontSize(0)" class="a11y-btn">A איפוס גודל</button>
+            <button type="button" onclick="toggleHighContrast()" class="a11y-btn">ניגודיות גבוהה</button>
+            <button type="button" onclick="toggleHighlightLinks()" class="a11y-btn">הדגש קישורים</button>
+            <button type="button" onclick="toggleDarkMode()" class="a11y-btn dark-mode-btn">🌙 מצב כהה / Dark Mode</button>
+            <a href="accessibility.html" class="a11y-statement-link">הצהרת נגישות / Statement</a>
         </div>
     </div>
 
     <!-- Chatbot -->
     <div class="chatbot" id="chatbot">
-        <button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Open chat assistant" onclick="window.toggleChatbot && window.toggleChatbot()">
+        <button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Open chat assistant" data-he-aria="פתיחת צ׳אט עם העוזרת" onclick="window.toggleChatbot && window.toggleChatbot()">
             <svg class="chatbot-icon-open" width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="10" r="1.2"/><circle cx="16" cy="10" r="1.2"/></svg>
             <svg class="chatbot-icon-close" width="28" height="28" viewBox="0 0 24 24" fill="white" style="display:none"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-            <span class="chatbot-badge" id="chatbotBadge">1</span>
+            <span class="chatbot-badge" id="chatbotBadge" aria-hidden="true">1</span>
         </button>
-        <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Petal Assistant" data-he-aria="העוזרת של פטל">
             <div class="chatbot-header">
                 <div class="chatbot-header-info">
                     <div class="chatbot-avatar">
@@ -1241,15 +1265,15 @@
                     </div>
                 </div>
             </div>
-            <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite">
                 <!-- Messages will be injected by JS -->
             </div>
             <div class="chatbot-quick-replies" id="quickReplies">
                 <!-- Quick reply buttons injected by JS -->
             </div>
             <div class="chatbot-input-area">
-                <input type="text" id="chatbotInput" placeholder="Type your message..." autocomplete="off">
-                <button id="chatbotSend" aria-label="Send message">
+                <input type="text" id="chatbotInput" placeholder="Type your message..." autocomplete="off" maxlength="500" aria-label="Message" data-he-aria="הודעה">
+                <button type="button" id="chatbotSend" aria-label="Send message" data-he-aria="שליחה">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
                 </button>
             </div>
@@ -1257,20 +1281,22 @@
     </div>
 
     <!-- Exit-Intent Popup -->
-    <div class="exit-popup" id="exitPopup" style="display:none" role="dialog" aria-label="Special offer">
+    <div class="exit-popup" id="exitPopup" style="display:none" role="dialog" aria-labelledby="exitPopupTitle">
         <div class="exit-popup-overlay" onclick="closeExitPopup()"></div>
         <div class="exit-popup-content">
-            <button class="exit-popup-close" onclick="closeExitPopup()" aria-label="Close">&times;</button>
-            <div class="exit-popup-icon">✈️</div>
-            <h3>?New here</h3>
+            <button type="button" class="exit-popup-close" onclick="closeExitPopup()" aria-label="Close" data-he-aria="סגירה">&times;</button>
+            <div class="exit-popup-icon" aria-hidden="true">✈️</div>
+            <h3 id="exitPopupTitle">New here?</h3>
             <p>Let me help you plan the perfect trip! Fill out a quick form and I'll send you a personalized quote — no commitment.</p>
             <a href="#trip-form" class="btn btn-primary" onclick="closeExitPopup()">Get a Free Quote</a>
-            <a href="https://wa.me/972545581269?text=Hi!%20I%20just%20visited%20your%20website!" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:8px">Chat on WhatsApp</a>
+            <a href="https://wa.me/972545581269?text=Hi!%20I%20just%20visited%20your%20website!" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:8px" data-wa-source="exit_popup" data-wa-he="היי פטל! הגעתי מהאתר ואשמח לעזרה בתכנון טיול 😊">Chat on WhatsApp</a>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
     <script src="js/i18n.js"></script>
-    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
