@@ -3,11 +3,28 @@ services:
     name: travel-by-petal-bot
     runtime: node
     rootDir: whatsapp-bot
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
+    healthCheckPath: /health
     plan: free
     envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Website chat (AI). Without it the site answers from its built-in replies.
       - key: GEMINI_API_KEY
         sync: false
-      - key: NODE_VERSION
-        value: 20
+      # Sites allowed to call /api/chat (comma-separated). localhost is always allowed for testing.
+      - key: ALLOWED_ORIGINS
+        value: https://matanm98.github.io
+      # WhatsApp bot — the webhook stays closed until VERIFY_TOKEN and APP_SECRET are set.
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      # Number that receives a copy of questions the bot can't fully answer (digits, with country code).
+      - key: OWNER_PHONE
+        value: "972545581269"
