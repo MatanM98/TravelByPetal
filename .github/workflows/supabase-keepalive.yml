@@ -1,0 +1,36 @@
+# Keeps the free Supabase project from auto-pausing (it pauses after
+# 7 days with no activity). Every 3 days it reads one public row with
+# the public anon key from js/config.js. Read-only: nothing is written.
+# If the project is already paused the run fails, and GitHub emails you.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: js/config.js
+          sparse-checkout-cone-mode: false
+      - name: Read one public row
+        run: |
+          URL=$(grep -oP "SUPABASE_URL:\s*'\K[^']+" js/config.js)
+          KEY=$(grep -oP "SUPABASE_ANON_KEY:\s*'\K[^']+" js/config.js)
+          test -n "$URL" && test -n "$KEY" || { echo "Supabase settings not found in js/config.js"; exit 1; }
+          CODE=$(curl -sS -o body.txt -w '%{http_code}' --max-time 60 \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/destinations?select=id&limit=1")
+          echo "HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::Supabase did not answer (HTTP $CODE). The project may be paused: restore it at supabase.com/dashboard."
+            exit 1
+          fi
