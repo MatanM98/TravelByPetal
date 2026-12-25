@@ -28,7 +28,7 @@ jobs:
           test -n "$URL" && test -n "$KEY" || { echo "Supabase settings not found in js/config.js"; exit 1; }
           CODE=$(curl -sS -o body.txt -w '%{http_code}' --max-time 60 \
             -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-            "$URL/rest/v1/destinations?select=id&limit=1")
+            "$URL/rest/v1/destinations?select=id&limit=1") || CODE=000
           echo "HTTP $CODE"
           if [ "$CODE" != "200" ]; then
             echo "::error::Supabase did not answer (HTTP $CODE). The project may be paused: restore it at supabase.com/dashboard."
